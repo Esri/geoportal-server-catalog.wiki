@@ -91,7 +91,24 @@ When you do, there are certain properties of the type that may be shared between
 
 **`DataDocumentType` and `ServiceDocumentType` override the `MyProfileDocumentType` class!**
 
-The common `MyProfileDocumentType` class includes some of the type attributes (although these will be overriden in the specific data/service document type classes), but also shows some behavioral capabilities of GXE. 
+The common `MyProfileDocumentType` class includes some of the type attributes (although these will be overridden in the specific data/service document type classes), but also shows some behavioral capabilities of GXE. 
+
+
+### Declaring XML Namespaces
+
+Metadata standards such as those from ISO typically use XML Namespaces to unambiguously define the elements and attributes of the XML content. If your metadata type has namespaces, you can declare them in the `...DocumentType` classes. To do this, call `this.addNamespace(<prefix>, <namespaceurl>)` inside the function `initializeNamespaces()` as follows. The function `initializeNamespaces` will automatically be invoked for the metadata type.
+
+```
+    initializeNamespaces: function() {
+      this.addNamespace("cat", "http://standards.iso.org/iso/19115/-3/cat/1.0");
+      this.addNamespace("cit", "http://standards.iso.org/iso/19115/-3/cit/2.0");
+      this.addNamespace("gcx", "http://standards.iso.org/iso/19115/-3/gcx/1.0");
+      ...
+    }
+```
+
+See the [ISO 19115-3 `DataDocumentType`](https://github.com/Esri/geoportal-server-catalog/blob/master/geoportal/src/main/webapp/app/gxe/types/iso-19115-3/base/DataDocumentType.js) class for a comprehensive list of namespaces as used in ISO 19115-1/19115-3 metadata.
+
 
 
 ### Updating Type Element and Attribute Behavior
