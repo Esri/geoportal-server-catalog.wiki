@@ -12,3 +12,15 @@ You will find code like this:
 ```
 
 This specific rule extracts the ```gmd:individualName``` value from a ```gmd:CI_ResponsibleParty``` element anywhere in the metadata and puts it in the elastic field ```contact_people_s```.
+
+In metadata standards such as those from ISO, the use of XML Namespaces is quite comment. These namespaces unambiguously define an element (such as `title` to a specific domain (the namespace)). This means that a record that includes `dc:title` and `gmd:title` still can be understood as `dc` and `gmd` represent (as namespace prefix) two different domains.
+
+To declare namespaces in the evaluators, edit [`Evaluator.js`](https://github.com/Esri/geoportal-server-catalog/blob/master/geoportal/src/main/resources/metadata/js/Evaluator.js) and include in the function `G._initializeTask` lines such as the below:
+
+```
+  nsmap.put("dc","http://purl.org/dc/elements/1.1/");
+```
+
+Here `dc` is the namespace prefix and `http://purl.org/dc/elements/1.1/` is the namespace URI.
+
+Declaring the namespace then allows for the `G.evalProps` function to include xpath expressions that use the defined namespace prefixes.
