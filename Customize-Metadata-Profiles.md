@@ -16,3 +16,4 @@ Steps to creating a new profile:
 - Update the search UI
   - [Select the proper facet type for the new field](https://github.com/Esri/geoportal-server-catalog/wiki/Facet-Types)
   - [Configure the search panel](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-search-panel)
+  - [Customize details view](Customize-Details-View)
