@@ -89,20 +89,25 @@ Geoportal uses Spring Framework and some other resources, you will need to downl
 Elasticsearch introduced a processor called [GeoIP](https://www.elastic.co/guide/en/elasticsearch/reference/current/geoip-processor.html). The GeoIP processor adds information about the geographical location of an IPv4 or IPv6 address. 
 
 Geoportal Server does not use or rely on GeoIP. GeoIP is enabled by default. It downloads a database of IP addresses and locations on a regular basis. In a disconnected environment you can manage your own GeoIP database [per elastic documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/geoip-processor.html#manage-geoip-database-updates), or you can disable GeoIP. To disable GeoIP, you can use the elastic API with these requests:
+
 Enable:
+```
 PUT _cluster/settings
 {
     "persistent": {
        "ingest.geoip.downloader.enabled": true
     }
 }
+```
 Disable:
+```
 PUT _cluster/settings
 {
     "persistent": {
        "ingest.geoip.downloader.enabled": false
     }
 }
+```
 
 #### Configure Geoportal
 
