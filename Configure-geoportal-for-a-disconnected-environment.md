@@ -84,7 +84,7 @@ Geoportal uses Spring Framework and some other resources, you will need to downl
   <beans:beans xmlns:beans="http://www.springframework.org/schema/beans" xmlns:security="http://www.springframework.org/schema/security" xmlns:oauth="http://www.springframework.org/schema/security/oauth2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.springframework.org/schema/beans https://servername/spring/beans/spring-beans.xsd http://www.springframework.org/schema/security https://servername/spring/security/spring-security.xsd http://www.springframework.org/schema/security/oauth2 https://servername/spring/security/spring-security-oauth2-2.0.xsd">
   ```
 
-#### Configure elasticsearch
+#### Configure Elasticsearch
 
 Elasticsearch introduced a processor called [GeoIP](https://www.elastic.co/guide/en/elasticsearch/reference/current/geoip-processor.html). The GeoIP processor adds information about the geographical location of an IPv4 or IPv6 address. 
 
