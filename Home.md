@@ -49,3 +49,6 @@ Welcome to the geoportal-server-catalog wiki!
   * How to configure and use Geoportal for INSPIRE - [[Use-Geoportal-Server-for-INSPIRE]].  
   * How to install and use Geoportal Search Component - [Geoportal Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component).  
   * How to use CSW and Opensearch with Geoportal - [CSW and Opensearch with Geoportal](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal).  
+  
+## Troubleshooting
+ * Spring security schema not available - [Spring-Security-SchemaPath-Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update).  
