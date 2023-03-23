@@ -11,7 +11,7 @@ This repository contains the capability of **Geoportal Server Catalog**, while i
 [![apache licensed](https://img.shields.io/badge/license-Apache%202.0-orange.svg?style=flat-square)](https://raw.githubusercontent.com/Esri/geoportal-server-catalog/master/LICENSE.txt)
 
 ## Latest Release
-  * Click [here](https://github.com/ArcGIS/geoportal-server-catalog/releases) to access the latest release, release notes, and downloads.
+  * **Click [here](https://github.com/ArcGIS/geoportal-server-catalog/releases)** to access the latest release, release notes, and downloads.
 
 ## Features
   * Explore the features supported by Geoportal Server Catalog - [Features](https://github.com/Esri/geoportal-server-catalog/wiki/Features)
