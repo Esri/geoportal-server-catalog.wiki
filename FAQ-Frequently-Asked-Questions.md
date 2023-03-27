@@ -18,6 +18,7 @@ Metadata is the fuel that powers the geoportal. There are three main ways you ca
 
 ## What is the mechanism or procedure for discovering content?
 There are two main ways you can publish your content:
+
 (1) Browse or search through Geoportal Server Catalog web page.
 
 (2) Search through the Geoportal REST/OpenSearch/CSW API.
