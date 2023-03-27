@@ -17,7 +17,7 @@ Metadata is the fuel that powers the geoportal. There are three main ways you ca
 (3) Create metadata using metadata editor included with Geoportal Catalog if your content does not have metadata currently.
 
 ## Is the catalog service accessible through a Web service?
-The Esri Geoportal Server catalog is exposed via a CSW service and as an OpenSearch endpoint. It is also accessible through a the Geoportal REST API. Geoportal provides ATOM, GeoRSS, KML, HTML, DCAT, CSV, or JSON, responses. 
+The Esri Geoportal Server catalog is exposed via a CSW service and as an OpenSearch endpoint. It is also accessible through a the Geoportal REST API. Geoportal provides ATOM, GeoRSS, KML, HTML, DCAT, CSV, or JSON responses. 
 
 # Open Source
 ## Why did Esri make Esri Geoportal Server an open source product?
