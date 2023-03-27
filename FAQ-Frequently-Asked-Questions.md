@@ -5,22 +5,21 @@
 No. Esri Geoportal Server is a stand-alone product that does not require ArcGIS Enterprise to use. It consumes a set of Web services that may be provided from ArcGIS Online, an accessible ArcGIS Server, WMS service or OpenStreetMap basemap.
 
 ## Is the Esri Geoportal Server compatible with the latest version of ArcGIS?
-The Esri Geoportal Server runs independently from other Esri software. We do perform comprehensive testing to ensure that the geoportal can sync successfully with new versions of ArcGIS Enterprise services. Older Geoportal implementations can be configured to support newer versions of ArcGIS. We also test the Geoportal add-ons, such as the CSW clients and the Publish client, to ensure compatibility with the latest version of ArcGIS for Desktop. Please contact [portal@esri.com](mailto:portal@esri.com) if you have more specific questions about the compatibility between your Geoportal and ArcGIS implementations.
+The Esri Geoportal Server runs independently from other Esri software. We do perform comprehensive testing to ensure that the geoportal can sync successfully with new versions of ArcGIS Enterprise services. Older Geoportal implementations can be configured to support newer versions of ArcGIS.  Please contact [portal@esri.com](mailto:portal@esri.com) if you have more specific questions about the compatibility between your Geoportal and ArcGIS implementations.
 
 ## What is the mechanism or procedure for publishing content?
-Metadata is the fuel that powers the geoportal. You publish your content to the geoportal by registering the content's metadata with the geoportal's catalog service. If your content does not currently have metadata, the Geoportal Server includes tools to help you create and register metadata.
-For your existing metadata, the Geoportal Server provides several options for publishing content:
+Metadata is the fuel that powers the geoportal. There are three main ways you can publish your content: 
 
-Upload individual resource metadata documents using the geoportal's Web interface.
-Expose your metadata through an Esri metadata service, Web-accessible folder, open Archive Initiative service, CSW catalog for synchronization, or THREDDS Data Server.
-Copy and paste the resource's Web endpoint, such as various Open Geospatial Consortium (OGC) services, REST URLs, OpenSearch description XML, or metadata XML URL, for server-side synchronization with the geoportal.
-Use the Publish Client for ArcCatalog to upload your metadata to the geoportal.
-For further details on these options, please see [How to Publish Resources](https://github.com/Esri/geoportal-server/wiki/How-to-Publish-Resources) in the Geoportal Server Web help.
+(1) Publish your content to the geoportal by registering the content's metadata with the geoportal harvester, then harvest metadata into geoportal metadata repository through harvesting, See the [Geoportal Server Harvester broker](https://github.com/Esri/geoportal-server-harvester/wiki/Brokers) help document for a list of protocols supported.
+
+(2) Upload directly through geoportal catalog for individual metadata; 
+
+(3) Create metadata using metadata editor included with Geoportal Catalog if your content does not have metadata currently.
 
 ## Is the catalog service accessible through a Web service?
-The Esri Geoportal Server catalog is exposed via a CSW service and as an OpenSearch endpoint. It is also accessible through a the Geoportal REST API, which provides GeoRSS, KML, HTML, or JSON responses. See the [Geoportal Server as a Broker](https://github.com/Esri/geoportal-server/wiki/Geoportal-server-as-a-broker) help document for different service protocols supported by the Esri Geoportal Server.
+The Esri Geoportal Server catalog is exposed via a CSW service and as an OpenSearch endpoint. It is also accessible through a the Geoportal REST API. Geoportal provides ATOM, GeoRSS, KML, HTML, DCAT, CSV, or JSON, responses. 
 
-# ## Open Source
+# Open Source
 ## Why did Esri make Esri Geoportal Server an open source product?
 From the beginning, customers have been able to access the geoportal's source code to create custom geoportal Web sites that match their organization's Web identity. Releasing the Geoportal Server as a free open source product follows its natural evolution.
 The benefits of the open source Geoportal Server includes.
@@ -35,4 +34,4 @@ Yes! Esri Geoportal Server is released under the Apache 2.0 license. You can fre
 Please visit http://www.apache.org/licenses/LICENSE-2.0.html for full details about using, customizing, and distributing software released under the Apache 2.0 license.
 
 ## Can I contribute to the primary Esri Geoportal Server source code or documentation?
-Yes! Esri is using [GitHub](https://github.com/Esri/geoportal-server) as the center of the Esri Geoportal Server community. Here is where you will find the Geoportal Server application, the source code, and documentation. You can communicate with other Geoportal Server users and developers in the forums, where you can find other users' enhancements to the source code and work together to solve problems. We welcome you to join the project and contribute your improvements and additions to the Esri Geoportal Server source code and documentation.
+Yes! Esri is using [GitHub](https://github.com/Esri/geoportal-server-catalog) as the center of the Esri Geoportal Server community. Here is where you will find the Geoportal Server application, the source code, and documentation. You can communicate with other Geoportal Server users and developers in the forums, where you can find other users' enhancements to the source code and work together to solve problems. We welcome you to join the project and contribute your improvements and additions to the Esri Geoportal Server source code and documentation.
