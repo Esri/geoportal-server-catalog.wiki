@@ -24,8 +24,9 @@ The Esri Geoportal Server catalog is exposed via a CSW service and as an OpenSea
 From the beginning, customers have been able to access the geoportal's source code to create custom geoportal Web sites that match their organization's Web identity. Releasing the Geoportal Server as a free open source product follows its natural evolution.
 The benefits of the open source Geoportal Server includes.
 
-Improved Integration—The Geoportal Server is highly configurable and customizable for integration with authentication systems, metadata profile support, discovery indexing, localization, skin development, and more. Access to the source code makes it easier to integrate the geoportal with other systems, such as content management systems, map viewers, desktop programs, and more.
-Improved Collaboration—Geoportals make it easier to share and discover geoportal resources. By releasing the source code, it is easier to develop geoportals that connect and share with other geoportals, such as ones across political boundaries.
+**Improved Integration**—The Geoportal Server is highly configurable and customizable for integration with authentication systems, metadata profile support, discovery indexing, localization, skin development, and more. Access to the source code makes it easier to integrate the geoportal with other systems, such as content management systems, map viewers, desktop programs, and more.
+
+**Improved Collaboration**—Geoportals make it easier to share and discover geoportal resources. By releasing the source code, it is easier to develop geoportals that connect and share with other geoportals, such as ones across political boundaries.
 Meet Government or Organization Requirements—There is a strong and growing trend toward using open source technologies. Governments and organizations are issuing regulations where open source is either preferred or required. By releasing the Geoportal Server under the Apache 2.0 license, it is easier to meet these requirements.
 
 ## Can I customize and redistribute Esri Geoportal Server?
