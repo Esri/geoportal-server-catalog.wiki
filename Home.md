@@ -20,7 +20,6 @@ Esri Geoportal Server v2 is a free and open-source metadata catalog and search a
 - How to upgrade from Geportal Server 2.0.0 to 2.0.1 - [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
 - How to setup [high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
-
 ## Configuration and Customization
 Learn how to:
   * Configure Elasticsearch - [Elasticsearch configuration](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
@@ -43,11 +42,11 @@ Learn how to:
 Learn how to:
   * Configure and use Geoportal for INSPIRE - [[Use-Geoportal-Server-for-INSPIRE]]
   
-## Use Esri Geoportal Server
+## Using Geoportal Server Catalog
 Learn how to:
-  * Find records in Geoportal - [How to find records](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
-  * Install and use Geoportal Search Component - [Geoportal Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
-  * Use CSW and Opensearch with Geoportal - [CSW and Opensearch with Geoportal](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
+  * Find records in the Catalog - [How to find records](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
+  * Install and use the Search Component - [Geoportal Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
+  * Use CSW and Opensearch with the Catalog - [CSW and Opensearch with Geoportal](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
   
 ## Troubleshooting
 Spring security schema not available - [Spring-Security-SchemaPath-Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
