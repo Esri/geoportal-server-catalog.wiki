@@ -12,7 +12,7 @@ Esri Geoportal Server v2 is a free and open-source metadata catalog and search a
   * [Click here](https://github.com/Esri/geoportal-server-catalog/releases) to access the latest release, release notes, and downloads.
 
 ## Features
-  * Explore the features supported by Geoportal Server Catalog - [Features](https://github.com/Esri/geoportal-server-catalog/wiki/Features)
+  * Explore the [features](https://github.com/Esri/geoportal-server-catalog/wiki/Features) supported by Geoportal Server Catalog. 
   
 ## Installation and Upgrade
 Learn how to:
