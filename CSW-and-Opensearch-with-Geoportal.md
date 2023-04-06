@@ -1,12 +1,27 @@
-### Introduction
+# Using CSW and Opensearch in Catalogs
 
-In Progress!
+Work In Progress!
 
-  - Geoportal catalog can provide CSW 2.0.2, CSW 3 and Opensearch services for Geoportal 2.5.x and Elasticsearch catalogs
-  - Geoportal catalog can provide CSW 2.0.2, CSW 3 and Opensearch services for ArcGIS Online and ArcGIS Enterprise 
+Geoportal catalog can provide CSW 2.0.2, CSW 3.0, and Opensearch services in Geoportal 2.x, Elasticsearch catalogs, ArcGIS Enterprise, and ArcGIS Online.
+
+## CSW 2.0.2
+Using the standard-based OGC CSW 2.0.2 is currently limited to basic operations; see below for some examples:
+
+- base: 
+  * http://servername/geoportal/csw
+- GetCapabilities: 
+  * http://servername/geoportal/csw?service=CSW&request=GetCapabilities&version=2.0.2
+- GetRecords from default catalog: 
+  * http://servername/geoportal/csw?service=CSW&request=GetRecords&version=2.0.2
+- GetRecords for 'map' from default catalog: 
+  * http://servername/geoportal/csw?service=CSW&request=GetRecords&version=2.0.2&q=map
+- GetRecords for 'map' from catalog named 'arcgis' (This is search ArcGIS Online and return CSW results!):
+  * http://servername/geoportal/csw?service=CSW&request=GetRecords&q=map&target=arcgis
+- Get an individual record
+  * http://servername/geoportal/csw?service=CSW&request=GetRecordById&id=6d9fa6d159ae4a1f80b9e296ed300767
 
 ### CSW 3.0
-Support standard based CSW 3.0.0 operations, following are some examples:
+Support using the standard-based OGC CSW 3.0.0 operations; see below for some examples:
 
 - base: 
   * http://servername/geoportal/csw
@@ -24,26 +39,9 @@ Support standard based CSW 3.0.0 operations, following are some examples:
   * http://servername/geoportal/csw?service=CSW&request=GetRecords&q=map&target=[{"key":"ArcGIS%20Online",%20"type":"portal","url":"https://www.arcgis.com/"},{"key":"Geoportal2","type":"geoportal","url":"http://geoss.esri.com/geoportal2/elastic/metadata/item/_search"}]. 
 - Get an individual record
   * http://servername/geoportal/csw?service=CSW&request=GetRecordById&id=6d9fa6d159ae4a1f80b9e296ed300767
-
-### CSW 2.0.2
-
-Support for CSW 2.0.2 are currently limited to very basic operations, see below for some examples:
-
-- base: 
-  * http://servername/geoportal/csw
-- GetCapabilities: 
-  * http://servername/geoportal/csw?service=CSW&request=GetCapabilities&version=2.0.2
-- GetRecords from default catalog: 
-  * http://servername/geoportal/csw?service=CSW&request=GetRecords&version=2.0.2
-- GetRecords for 'map' from default catalog: 
-  * http://servername/geoportal/csw?service=CSW&request=GetRecords&version=2.0.2&q=map
-- GetRecords for 'map' from catalog named 'arcgis' (This is search ArcGIS Online and return CSW results!):
-  * http://servername/geoportal/csw?service=CSW&request=GetRecords&q=map&target=arcgis
-- Get an individual record
-  * http://servername/geoportal/csw?service=CSW&request=GetRecordById&id=6d9fa6d159ae4a1f80b9e296ed300767
 	
 ### OpenSearch
-Support OpenSearch operations as in CSW 3.0.0 specification, following are some examples:
+Support OpenSearch operations uses the OGC CSW 3.0.0 specification; see below for some examples:
 
 - OpenSearch Descriptor
   * http://servername/geoportal/opensearch/description
