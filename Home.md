@@ -39,15 +39,11 @@ Learn how to:
   * [Configure collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
   * [Other configurations](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
 
-## INSPIRE Discovery Service
+## CSW and the INSPIRE Discovery Service
 Learn how to:
+  * [Install and use the OGC CSW Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
+  * [Use CSW 2.0.2, CSW 3.0, and Opensearch services in Geoportal 2.x, Elasticsearch catalogs, ArcGIS Enterprise, and ArcGIS Online](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
   * [Configure and use Geoportal for INSPIRE](https://github.com/Esri/geoportal-server-catalog/wiki/Use-Geoportal-Server-for-INSPIRE)
-  
-## Using Geoportal Server Catalog
-Learn how to:
-  * [Find records in the Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
-  * [Install and use the Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
-  * [Use CSW and OpenSearch with the Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
   
 ## Troubleshooting
 [Spring security schema - Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
@@ -68,3 +64,13 @@ Learn how to:
 - 2.0.1 - released June 24, 2016
 - 2.0.0 - released May 5, 2016, the initial release of Esri Geoportal Server Catalog!
 - 1.x - Esri Geoportal Server v1 is now retired; its archive is [available here](https://github.com/Esri/geoportal-server)
+
+
+-----
+
+# Using Esri Geoportal Server
+Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal2)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
+
+## User Guide
+Learn how to:
+  * [Search and find records in Esri Geoportal Server](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
