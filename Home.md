@@ -1,4 +1,4 @@
-# Esri Geoportal Server Documentation
+# Esri Geoportal Server | Wiki Documentation
 
 Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on elasticsearch. 
 
