@@ -15,10 +15,11 @@ Esri Geoportal Server v2 is a free and open-source metadata catalog and search a
   * Explore the features supported by Geoportal Server Catalog - [Features](https://github.com/Esri/geoportal-server-catalog/wiki/Features)
   
 ## Installation and Upgrade
-- How to install Geoportal Server Catalog - [Installation](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
-- How to migrate from Geportal Server 1.x to 2.x - [Upgrade from Geportal Server 1.x to 2.x](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-from-Geportal-Server-1.x-to-2.x)
-- How to upgrade from Geportal Server 2.0.0 to 2.0.1 - [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
-- How to setup [high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
+Learn how to:
+- Install Geoportal Server Catalog - [Installation](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
+- Migrate from Geoportal Server 1.x to 2.x - [Upgrade from Geoportal Server 1.x to 2.x](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-from-Geportal-Server-1.x-to-2.x)
+- Upgrade from Geoportal Server 2.0.0 to 2.0.1 - [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
+- Setup [high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
 ## Configuration and Customization
 Learn how to:
