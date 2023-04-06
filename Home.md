@@ -1,19 +1,18 @@
 # Esri Geoportal Server Catalog | Wiki Documentation
 
-Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **Harvester**. Separate modules are helpful when users need catalog capabilities without needing metadata harvesting capabilities.
+Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **Harvester**. Separate modules are helpful when users need catalog capabilities without metadata harvesting capabilities.
 
-This Wiki documents how to install, configure, customize, and use **Esri Geoportal Server Catalog**, while its sibling **[Esri Geoportal Server Harvester](https://github.com/ArcGIS/geoportal-server-harvester/wiki)** is managed in a separate repository. 
+This Wiki documents how to install, configure, customize, and use **Esri Geoportal Server Catalog**, while its sibling **[Esri Geoportal Server Harvester](https://github.com/Esri/geoportal-server-harvester/wiki)** is managed in a separate repository. 
 
-Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on Elasticsearch that complements ArcGIS for organizations managing, serving, and harvesting metadata.
+Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on Elasticsearch that complements ArcGIS for organizations managing, serving, and harvesting metadata. Learn more on [Esri.com](https://www.esri.com/en-us/arcgis/products/geoportal-server/overview)
 
 [![apache licensed](https://img.shields.io/badge/license-Apache%202.0-orange.svg?style=flat-square)](https://raw.githubusercontent.com/Esri/geoportal-server-catalog/master/LICENSE.txt)
 
 ## Latest Release
-  * **Click [here](https://github.com/ArcGIS/geoportal-server-catalog/releases)** to access the latest release, release notes, and downloads.
+  * [Click here](https://github.com/Esri/geoportal-server-catalog/releases) to access the latest release, release notes, and downloads.
 
 ## Features
   * Explore the features supported by Geoportal Server Catalog - [Features](https://github.com/Esri/geoportal-server-catalog/wiki/Features)
-  
   
 ## Installation and Upgrade
 - How to install Geoportal Server Catalog - [Installation](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
@@ -54,7 +53,7 @@ Learn how to:
 Spring security schema not available - [Spring-Security-SchemaPath-Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
 
 ## Releases and Downloads
-Click [here](https://github.com/ArcGIS/geoportal-server-catalog/releases) for release notes and downloads.
+[Click here](https://github.com/Esri/geoportal-server-catalog/releases) for prior releases.
 
 - 2.6.5 - released December 17, 2021
 - 2.6.4 - released July 8, 2020
