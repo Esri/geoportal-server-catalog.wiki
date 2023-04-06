@@ -1,4 +1,4 @@
-### Introduction
+### OGC CSW Search Component
 
   - contains a framework for providing CSW 3 and Opensearch services for Elasticsearch catalogs
   - can provide CSW 3 and Opensearch services for ArcGIS Online, ArcGIS Enterprise and Geoportal 2.5 portals
