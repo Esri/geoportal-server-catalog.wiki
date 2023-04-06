@@ -16,41 +16,41 @@ Esri Geoportal Server v2 is a free and open-source metadata catalog and search a
   
 ## Installation and Upgrade
 Learn how to:
-- Install Geoportal Server Catalog - [Installation](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
-- Migrate from Geoportal Server 1.x to 2.x - [Upgrade from Geoportal Server 1.x to 2.x](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-from-Geportal-Server-1.x-to-2.x)
-- Upgrade from Geoportal Server 2.0.0 to 2.0.1 - [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
-- Setup [high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
+- [Install Geoportal Server Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
+- [Migrate from Geoportal Server 1.x to 2.x](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-from-Geportal-Server-1.x-to-2.x)
+- [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
+- [Setup for high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
 ## Configuration and Customization
 Learn how to:
-  * Configure Elasticsearch - [Elasticsearch configuration](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
+  * [Configure ElasticSearch](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
   * Configure security for Geoportal Server Catalog
-    * [Security configuration Simple](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-Simple)
-  	 * [Security configuration LDAP](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-LDAP)
-     * [Security configuration ArcGIS](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-ArcGIS)
-  * Localize Geoportal Server Catalog - [Localization](https://github.com/Esri/geoportal-server-catalog/wiki/Localization)
-  * Customize metadata profiles - [Customize metadata profiles](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-Metadata-Profiles)
-  * Customize search panel - [Customize search panel](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-search-panel)
-  * Map metadata XML elements to Elasticsearch field - [Mapping XML element to Elasticsearch field](https://github.com/Esri/geoportal-server-catalog/wiki/Mapping-XML-element-to-Elasticsearch-field)
-  * Configure to use Group Access - [Group access configuration](https://github.com/Esri/geoportal-server-catalog/wiki/Group-Access-Configuration)
-  * Configure for a disconnected environment - [Disconnected environment](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-for-a-disconnected-environment)
-  * Configure to search other catalogs - [Search other catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-to-search-other-catalogs)
-  * Customize and use DCAT - [Customize-and-Use-DCAT](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-Use-DCAT)   
-  * Configure collections - [Configure-Collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
-  * Configure everything else for Geoportal Server - [Other-Configurations-For-Geoportal](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
+    * [Configure Security - Simple](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-Simple)
+  	 * [Configure Security - LDAP](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-LDAP)
+     * [Configure Security - ArcGIS](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-ArcGIS)
+  * [Localize Geoportal Server Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/Localization)
+  * [Customize metadata profiles](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-Metadata-Profiles)
+  * [Customize search panel](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-search-panel)
+  * [Map XML element to Elasticsearch field](https://github.com/Esri/geoportal-server-catalog/wiki/Mapping-XML-element-to-Elasticsearch-field)
+  * [Configure group access](https://github.com/Esri/geoportal-server-catalog/wiki/Group-Access-Configuration)
+  * [Configure for a disconnected environment](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-for-a-disconnected-environment)
+  * [Configure to search other catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-to-search-other-catalogs)
+  * [Customize and use DCAT](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-Use-DCAT)   
+  * [Configure collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
+  * [Other configurations](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
 
 ## INSPIRE Discovery Service
 Learn how to:
-  * Configure and use Geoportal for INSPIRE - [[Use-Geoportal-Server-for-INSPIRE]]
+  * [Configure and use Geoportal for INSPIRE](https://github.com/Esri/geoportal-server-catalog/wiki/Use-Geoportal-Server-for-INSPIRE)
   
 ## Using Geoportal Server Catalog
 Learn how to:
-  * Find records in the Catalog - [How to find records](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
-  * Install and use the Search Component - [Geoportal Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
-  * Use CSW and Opensearch with the Catalog - [CSW and Opensearch with Geoportal](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
+  * [Find records in the Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
+  * [Install and use the Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
+  * [Use CSW and OpenSearch with the Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
   
 ## Troubleshooting
-Spring security schema not available - [Spring-Security-SchemaPath-Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
+[Spring security schema - Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
 
 ## Releases and Downloads
 [Click here](https://github.com/Esri/geoportal-server-catalog/releases) for prior releases.
