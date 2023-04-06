@@ -31,11 +31,11 @@ Learn how to:
   * Customize metadata profiles - [Customize metadata profiles](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-Metadata-Profiles)
   * Customize search panel - [Customize search panel](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-search-panel)
   * Map metadata XML elements to Elasticsearch field - [Mapping XML element to Elasticsearch field](https://github.com/Esri/geoportal-server-catalog/wiki/Mapping-XML-element-to-Elasticsearch-field)
-  * Configure Geoportal Server to use Group Access - [Group-Access-Configuration](https://github.com/Esri/geoportal-server-catalog/wiki/Group-Access-Configuration)
-  * [How to configure Geoportal Server for a disconnected environment](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-for-a-disconnected-environment)
-  * [How to configure Geoportal Server to search other catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-to-search-other-catalogs)
+  * Configure to use Group Access - [Group access configuration](https://github.com/Esri/geoportal-server-catalog/wiki/Group-Access-Configuration)
+  * Configure for a disconnected environment - [Disconnected environment](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-for-a-disconnected-environment)
+  * Configure to search other catalogs - [Search other catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-to-search-other-catalogs)
   * Customize and use DCAT - [Customize-and-Use-DCAT](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-Use-DCAT)   
-  * How to configure collections - [Configure-Collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
+  * Configure collections - [Configure-Collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
   * Configure everything else for Geoportal Server - [Other-Configurations-For-Geoportal](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
 
 ## INSPIRE Discovery Service
