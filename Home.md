@@ -4,7 +4,7 @@ Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **H
 
 This Wiki documents how to install, configure, customize, and use **Esri Geoportal Server Catalog**, while its sibling **[Esri Geoportal Server Harvester](https://github.com/Esri/geoportal-server-harvester/wiki)** is managed in a separate repository. 
 
-Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on Elasticsearch that complements ArcGIS for organizations managing, serving, and harvesting metadata. Learn more on [Esri.com](https://www.esri.com/en-us/arcgis/products/geoportal-server/overview)
+Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on Elasticsearch. It complements ArcGIS for organizations managing, serving, and harvesting metadata. Learn more on [Esri.com](https://www.esri.com/en-us/arcgis/products/geoportal-server/overview)
 
 [![apache licensed](https://img.shields.io/badge/license-Apache%202.0-orange.svg?style=flat-square)](https://raw.githubusercontent.com/Esri/geoportal-server-catalog/master/LICENSE.txt)
 
