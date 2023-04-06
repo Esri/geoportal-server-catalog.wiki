@@ -1,4 +1,4 @@
-# Esri Geoportal Server - Catalog | Wiki Documentation
+# Esri Geoportal Server Catalog | Wiki Documentation
 
 Esri Geoportal Server v2 consists of two separate modules -- Server and Harvester. Separate modules are helpful when users need catalog capabilities without needing metadata harvesting capabilities.
 
