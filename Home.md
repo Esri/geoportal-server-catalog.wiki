@@ -23,7 +23,7 @@ Learn how to:
 
 ## Configuration and Customization
 Learn how to:
-  * [Configure ElasticSearch](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
+  * [Configure Elasticsearch](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
   * Configure security for Geoportal Server Catalog
     * [Configure Security - Simple](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-Simple)
   	 * [Configure Security - LDAP](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-LDAP)
