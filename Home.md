@@ -1,27 +1,38 @@
 # Esri Geoportal Server Catalog | Wiki Documentation
 
-Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **Harvester**. Separate modules are helpful when users need catalog capabilities without metadata harvesting capabilities.
-
-This Wiki documents how to install, configure, customize, and use **Esri Geoportal Server Catalog**, while its sibling **[Esri Geoportal Server Harvester](https://github.com/Esri/geoportal-server-harvester/wiki)** is managed in a separate repository. 
-
 Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on Elasticsearch. It complements ArcGIS for organizations managing, serving, and harvesting metadata. Learn more on [Esri.com](https://www.esri.com/en-us/arcgis/products/geoportal-server/overview)
+
+Learn how to install, configure, customize, and use **Esri Geoportal Server Catalog**, while its sibling **[Esri Geoportal Server Harvester](https://github.com/Esri/geoportal-server-harvester/wiki)** is managed in a separate repository.
+
+-----
+
+## Using Esri Geoportal Server
+Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal2)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
+
+### User Guide
+Learn how to [search and find records in Esri Geoportal Server](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
+
+-----
+
+## Deploy Esri Geoportal Server
+Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **Harvester**. Separate modules are helpful when users need catalog capabilities without metadata harvesting capabilities.
 
 [![apache licensed](https://img.shields.io/badge/license-Apache%202.0-orange.svg?style=flat-square)](https://raw.githubusercontent.com/Esri/geoportal-server-catalog/master/LICENSE.txt)
 
-## Latest Release
+### Latest Release
   * [Click here](https://github.com/Esri/geoportal-server-catalog/releases) to access the latest release, release notes, and downloads.
 
-## Features
+### Features
   * Explore the [features](https://github.com/Esri/geoportal-server-catalog/wiki/Features) supported by Geoportal Server Catalog. 
   
-## Installation and Upgrade
+### Installation and Upgrade
 Learn how to:
 - [Install Geoportal Server Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
 - [Migrate from Geoportal Server 1.x to 2.x](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-from-Geportal-Server-1.x-to-2.x)
 - [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
 - [Setup for high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
-## Configuration and Customization
+### Configure and Customize
 Learn how to:
   * [Configure Elasticsearch](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
   * Configure security for Geoportal Server Catalog
@@ -39,16 +50,16 @@ Learn how to:
   * [Configure collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
   * [Other configurations](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
 
-## CSW and the INSPIRE Discovery Service
+### CSW and the INSPIRE Discovery Service
 Learn how to:
   * [Install and use the OGC CSW Search Component](https://github.com/Esri/geoportal-server-catalog/wiki/Geoportal-Search-Component)
   * [Use CSW 2.0.2, CSW 3.0, and Opensearch services in Geoportal 2.x, Elasticsearch catalogs, ArcGIS Enterprise, and ArcGIS Online](https://github.com/Esri/geoportal-server-catalog/wiki/CSW-and-Opensearch-with-Geoportal)
   * [Configure and use Geoportal for INSPIRE](https://github.com/Esri/geoportal-server-catalog/wiki/Use-Geoportal-Server-for-INSPIRE)
   
-## Troubleshooting
+### Troubleshooting
 [Spring security schema - Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
 
-## Releases and Downloads
+### Releases and Downloads
 [Click here](https://github.com/Esri/geoportal-server-catalog/releases) for prior releases.
 
 - 2.6.5 - released December 17, 2021
@@ -65,12 +76,3 @@ Learn how to:
 - 2.0.0 - released May 5, 2016, the initial release of Esri Geoportal Server Catalog!
 - 1.x - Esri Geoportal Server v1 is now retired; its archive is [available here](https://github.com/Esri/geoportal-server)
 
-
------
-
-# Using Esri Geoportal Server
-Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal2)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
-
-## User Guide
-Learn how to:
-  * [Search and find records in Esri Geoportal Server](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
