@@ -60,19 +60,20 @@ Learn how to:
 [Spring security schema - Update](https://github.com/Esri/geoportal-server-catalog/wiki/Spring-Security-SchemaPath-Update)
 
 ### Releases and Downloads
-[Click here](https://github.com/Esri/geoportal-server-catalog/releases) for prior releases.
+[Click here](https://github.com/Esri/geoportal-server-catalog/releases) for release details.
 
-- 2.6.5 - released December 17, 2021
-- 2.6.4 - released July 8, 2020
-- 2.6.3 - released April 7, 2020
-- 2.6.2 - released May 3, 2019
-- 2.6.1 - released October 9, 2018
-- 2.6.0 - released May 7, 2018
-- 2.5.2 - released March 2, 2018
-- 2.5.1 - released September 28, 2017
-- 2.5.0 - released January 6, 2017
-- 2.0.2 - released December 21, 2016
-- 2.0.1 - released June 24, 2016
-- 2.0.0 - released May 5, 2016, the initial release of Esri Geoportal Server Catalog!
+- 2.7.0 - June 16, 2023
+- 2.6.5 - December 17, 2021
+- 2.6.4 - July 8, 2020
+- 2.6.3 - April 7, 2020
+- 2.6.2 - May 3, 2019
+- 2.6.1 - October 9, 2018
+- 2.6.0 - May 7, 2018
+- 2.5.2 - March 2, 2018
+- 2.5.1 - September 28, 2017
+- 2.5.0 - January 6, 2017
+- 2.0.2 - December 21, 2016
+- 2.0.1 - June 24, 2016
+- 2.0.0 - May 5, 2016, the initial release of Esri Geoportal Server Catalog!
 - 1.x - Esri Geoportal Server v1 is now retired; its archive is [available here](https://github.com/Esri/geoportal-server)
 
