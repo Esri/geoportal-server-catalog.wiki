@@ -1,5 +1,5 @@
 ==='''Installation Information'''===
-
+* [[Installing-Geoportal-Server-2.7.0]]
 * [[Installing-Geoportal-Server-2.6.5]]
 * [[Installing-Geoportal-Server-2.6.4]]
 * [[Installing-Geoportal-Server-2.6.3]]
