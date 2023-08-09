@@ -4,7 +4,7 @@
   - Download link: https://adoptopenjdk.net/.
   - Geoportal was tested with AdoptOpenJDK 11.
   
-- Install Elasticsearch (7.x or higher)
+- Install Elasticsearch (7.x)
   - Download link: https://www.elastic.co/downloads/elasticsearch
   - Geoportal was tested with Elasticsearch version 7.9.3.
   - Avoid Elasticsearch 7.8.0, it has a geometry related bug (see https://github.com/elastic/elasticsearch/pull/58786) that will cause issue with geoportal
