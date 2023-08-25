@@ -71,6 +71,7 @@ es_node=host1,host2
 <beans:property name="xpackPassword" value="elastic password" />
 <beans:property name="useHttps" value="true" />
 
+```
 
 ### Configure Geoportal to use elastic back-end from AWS OpenSearch
 
