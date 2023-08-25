@@ -63,11 +63,13 @@ es_node=host1,host2
   </beans:bean>  
 ```
 
-### Configure Geoportal to use secured Elasticsearch 
-If you need to configure Geoportal to use secured Elasticsearch through x-pack, you can uncomment the section related to x-pack within app-context.xml and update parameters with proper value.
- * Please see https://www.elastic.co/guide/en/x-pack/current/java-clients.html for discussion on some of the parameters used 
- * The user used for accessing secured Elasticsearch need to have "manage" privilege
- * If using ssl, the ssl key, certificates and authority has to be from Elasticsearch
+### Configure Geoportal to use local secured Elasticsearch 
+
+```
+<beans:property name="httpPort" value="9200" />
+<beans:property name="xpackUsername" value="elastic username" />
+<beans:property name="xpackPassword" value="elastic password" />
+<beans:property name="useHttps" value="true" />
 
 
 ### Configure Geoportal to use elastic back-end from AWS OpenSearch
@@ -78,7 +80,6 @@ To configure Geoportal Server for use of AWS-based elastic you only need to get 
 
 ```
 <beans:property name="httpPort" value="443" />
-<beans:property name="transportPort" value="9300" />
 <beans:property name="xpackUsername" value="your AWS username for elastic" />
 <beans:property name="xpackPassword" value="your AWS password for elastic" />
 <beans:property name="useHttps" value="true" />
