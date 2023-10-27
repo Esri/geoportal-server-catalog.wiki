@@ -1,7 +1,5 @@
 ## Localization
 
-In Progress  
-
 Geoportal interface can be localized to display in other languages. Geoportal leverage dojo nls for localization support, please reference [dojo/i18n](https://dojotoolkit.org/reference-guide/1.9/dojo/i18n.html) for details about dojo nls. In general, to add support for a particular language in Geoportal, it would be involve the following steps:
 
 * Create a folder  under [Tomcat8]/webapps/geoportal/app/nls and name it the same as the language code, e.g. "de" for German, "fr" for French, "es" for Spanish.
