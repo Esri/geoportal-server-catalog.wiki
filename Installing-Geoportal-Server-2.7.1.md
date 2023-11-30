@@ -11,7 +11,7 @@
 - Install Tomcat 9.x
   - Download link: https://tomcat.apache.org/download-90.cgi
   - Installation guide: https://tomcat.apache.org/tomcat-9.0-doc/setup.html
-  - Geoportal was tested with Tomcat 9.0.43.
+  - Geoportal was tested with Tomcat 9.0.71.
 
 Even though we have built and tested Geoportal Server with the system environment above, it should work with many other similar environments as well. Please note that Internet Explorer 11 is no longer supported, please use newer versions or a different browser.
 
