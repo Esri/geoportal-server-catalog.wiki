@@ -3,9 +3,8 @@
 This page describes how to configure Geoportal Server to use ArcGIS Online or Portal for ArcGIS for authentication.
 
 ### 1. Add and register geoportal as an application with Portal for ArcGIS/ArcGIS Online
- * Add app. For ArcGIS Online, follow the steps [here](http://doc.arcgis.com/en/marketplace/provider/add-item-to-agol.htm) to add geoportal as an application, for Portal for ArcGIS, a similar help page is available at a location like below:  http://portalservername/arcgis/portalhelp/en/website/help/#/Add_items/019300000032000000/.
- 
- * Register the app. For ArcGIS Online, follow the steps [here](http://doc.arcgis.com/en/marketplace/provider/register-app.htm) to register the geoportal application, for Portal for ArcGIS, a similar help page is available at a location like  http://portalservername/arcgis/portalhelp/en/website/help/#/Add_items/019300000032000000/.
+ * For ArcGIS Online, follow the steps [here](https://doc.arcgis.com/en/arcgis-online/manage-data/add-app-url.htm#REG_APP) 
+ * For Portal for ArcGIS, follow the steps [here](https://enterprise.arcgis.com/en/portal/latest/use/add-app-url.htm#REG_APP)
 
 ### 2. Uncomment the following line in app-security.xml to use file authentication-arcgis.xml for authentication
 ```
