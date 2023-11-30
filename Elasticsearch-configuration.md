@@ -62,6 +62,17 @@ es_node=host1,host2
     </beans:property>
   </beans:bean>  
 ```
+### Disable SSL in  Elasticsearch
+```
+Elastic 8.x is by default SSL enabled. To disable SSL, please follow below steps:
+ local Elasticsearch
+Open <elastic_root>\config\elasticsearch.yml
+Find the following lines and change 'true'to false
+xpack.security.transport.ssl.enabled: true
+xpack.security.http.ssl.enabled: true
+```
+
+Save the file and restart elasticsearch
 
 ### Configure Geoportal to use local secured Elasticsearch 
 
