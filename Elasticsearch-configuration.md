@@ -67,8 +67,8 @@ es_node=host1,host2
 
 ```
 <beans:property name="httpPort" value="9200" />
-<beans:property name="xpackUsername" value="elastic username" />
-<beans:property name="xpackPassword" value="elastic password" />
+<beans:property name="username" value="elastic username" />
+<beans:property name="password" value="elastic password" />
 <beans:property name="useHttps" value="true" />
 
 ```
@@ -81,8 +81,8 @@ To configure Geoportal Server for use of AWS-based elastic you only need to get 
 
 ```
 <beans:property name="httpPort" value="443" />
-<beans:property name="xpackUsername" value="your AWS username for elastic" />
-<beans:property name="xpackPassword" value="your AWS password for elastic" />
+<beans:property name="username" value="your AWS username for elastic" />
+<beans:property name="password" value="your AWS password for elastic" />
 <beans:property name="useHttps" value="true" />
 ...
 <beans:property name="nodes">
