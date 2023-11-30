@@ -28,9 +28,23 @@ Starting from 2.6.2, it is possible to configure  Esri Geoportal Server to searc
   * Copy the following block of code to config.json in ..\geoportal2\viewer\configs\GeoportalSearch
  
  ```
+For Elastic 7.x
     {
       "name": "gptdb1",
       "url": "http://servername:8080/geoportal/elastic/metadata/item/_search",
+      "type": "geoportal",
+      "profile": null,
+      "requiredFilter": null,
+      "useProxy": false,
+      "disableContentType": true,
+      "enabled": true
+    },
+ ```
+```
+For Elastic 8.x
+    {
+      "name": "gptdb1",
+      "url": "http://servername:8080/geoportal/elastic/metadata/_search",
       "type": "geoportal",
       "profile": null,
       "requiredFilter": null,
