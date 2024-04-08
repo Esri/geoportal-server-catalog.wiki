@@ -34,6 +34,7 @@ Learn how to:
 
 ### Configure and Customize
 Learn how to:
+  * [Setup Catalog in an IDE](https://github.com/Esri/geoportal-server-catalog/wiki/Setup-Catalog-in-an-IDE)
   * [Configure Elasticsearch](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
   * Configure security for Geoportal Server Catalog
     * [Configure Security - Simple](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-Simple)
