@@ -1,0 +1,47 @@
+## Customize and use STAC (Version 2.7.2)
+
+This page contains information about the support for Spatio-Temporal Asset Catalogs (STAC) API in Geoportal Server.
+
+### Use STAC
+
+Access the url at http://servername:8080/geoportal/stac, it will show the STAC landing page. From here, you can access the collections end point, and dive further into a collection and its items. The implemented STAC API is accessible via the API tab in the Geoportal application.
+
+### Populating the index for STAC use
+
+STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. A couple notes:
+* If you want to support STAC collections, set `supportsCollections` to true in app-config.xml and make sure to include an `src_collections_s` field in the JSON document that lists the collections the particular STAC item is part of: `"src_collections_s": [ "drone"]`.
+* If you want the thumbnail of the STAC item to show in the Geoportal search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
+* Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descrptions of your STAC.
+
+### Configure Geoportal Server to enable the STAC transaction extension:
+```
+app-stac.xml
+
+  <beans:bean id="stacController" class="STACService">
+	<beans:property name="numFeaturesAddItem" value="500"
+	<beans:property name="validateFeature" value="false"
+  </beans:bean>
+```
+Parameter Name | Description
+-------------- | ------------
+numFeaturesAddItem| Number of features allowed in FeatureCollection in POST request to prevent service timeout.
+validateFeature | validate feature in POST and PUT request as per https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md. default is false.
+
+ ### Security in STAC Service
+The STAC Transaction service is secured similar to the Geoportal application itself:
+http://servername:8080/geoportal/stac/collections/** are secured by Spring oAuth. 
+For simple Authentication, generate token and then append token to request.
+
+```
+1. Generate token ->
+POST http://localhost:8080/geoportal/oauth/token
+
+username:
+password:
+client_id:geoportal-client
+grant_type:password\
+
+2. Append token
+POST http://localhost:8080/geoportal/stac/collections/{collectionID}/items?access_token=token_generated_above
+```
+
