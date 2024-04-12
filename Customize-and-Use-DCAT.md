@@ -13,7 +13,7 @@ There are two ways you can access DCAT output in Geoportal Server:
 
 Please note that new records created in Geoportal Server will not be shown in the DCAT output until next regeneration. However it is possible to manually update the DCAT output by deleting the old dcat.json file, then try to access http://servername:8080/geoportal2/dcat.json again, Geoportal Server will regenerate the dcat.json output (it might take some time).
 
-3. Enter baseURL (geoportal url) in app-dcat.xml. 
+3. (Version 2.7.2 onward) Enter baseURL (geoportal url) in app-dcat.xml. 
 ```
   <beans:bean id="dcatBuilder" class="com.esri.geoportal.dcat.DcatBuilder">
     <beans:constructor-arg ref="dcatCache"/>
