@@ -63,6 +63,7 @@ Learn how to:
 ### Releases and Downloads
 [Click here](https://github.com/Esri/geoportal-server-catalog/releases) for release details.
 
+- 2.7.1 - December 21, 2023
 - 2.7.0 - June 16, 2023
 - 2.6.5 - December 17, 2021
 - 2.6.4 - July 8, 2020
