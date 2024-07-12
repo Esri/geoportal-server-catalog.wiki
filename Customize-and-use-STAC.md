@@ -10,9 +10,9 @@ Access the url at http://servername:8080/geoportal/stac, it will show the STAC l
 
 STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. A couple notes:
 * If you want to support STAC collections, please follow below steps:
-      * Set `supportsCollections` to true in app-config.xml.
-      * Add Collection using POST request for http://localhost:8080/geoportal/stac/collections
-      * Collection Specification https://github.com/radiantearth/stac-spec/blob/master/collection-spec/collection-spec.md
+1. Set `supportsCollections` to true in app-config.xml.
+1. Add Collection using POST request for http://localhost:8080/geoportal/stac/collections
+1. Collection Specification https://github.com/radiantearth/stac-spec/blob/master/collection-spec/collection-spec.md
     
 * If you want the thumbnail of the STAC item to show in the Geoportal search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
 * Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descrptions of your STAC.
