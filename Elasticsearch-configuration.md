@@ -21,10 +21,10 @@ This section describes Elasticsearch related parameters within geoportal, the pa
 		<beans:property name="proxyBufferSize" value="8192" />
 		
 		<!-- Uncomment and complete the following if you want to use secured Elastic -->
-		
+		<!--
 		<beans:property name="useHttps" value="true" />
 		<beans:property name="username" value="" />
-		<beans:property name="password" value="" />		
+		<beans:property name="password" value="" />	-->	
  
 		<beans:property name="nodes">
 			<!-- The list of host names within the Elasticsearch cluster, one value element per host -->
