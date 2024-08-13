@@ -20,17 +20,15 @@ STAC items are GeoJSON Feature documents and can be directly published to Geopor
 
 ### Configure Geoportal Server to enable the STAC transaction extension:
 ```
-app-stac.xml
+app-context.xml
 
-  <beans:bean id="stacController" class="STACService">
-	<beans:property name="numFeaturesAddItem" value="500"
-	<beans:property name="validateFeature" value="false"
-  </beans:bean>
+  <beans:property name="numStacFeaturesAddItem" value="500" />
+  <beans:property name="validateStacFields" value="false" />
 ```
 Parameter Name | Description
 -------------- | ------------
-numFeaturesAddItem| Number of features allowed in FeatureCollection in POST request to prevent service timeout.
-validateFeature | validate feature in POST and PUT request as per https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md. default is false.
+numStacFeaturesAddItem| Number of features allowed in FeatureCollection in POST request to prevent service timeout.
+validateStacFields| validate feature in POST and PUT request as per https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md. default is false.
 
  ### Security in STAC Service
 The STAC Transaction service is secured similar to the Geoportal application itself:
