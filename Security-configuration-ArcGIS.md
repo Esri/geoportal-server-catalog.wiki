@@ -13,7 +13,7 @@ This page describes how to configure Geoportal Server to use ArcGIS Online or Po
     
 ### 3. Update authentication-arcgis.xml with parameters for Portal for ArcGIS/ArcGIS Online
 
-#### LDAP server settings
+#### server settings
 This section defines the server connection parameters  
 ```  
   <beans:bean id="arcgisAuthenticationProvider" class="com.esri.geoportal.base.security.ArcGISAuthenticationProvider">
