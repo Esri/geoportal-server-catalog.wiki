@@ -4,9 +4,13 @@
   - Download link: https://adoptopenjdk.net/.
   - Geoportal was tested with AdoptOpenJDK 11.
   
-- Install Elasticsearch (8.x)
-  - Download link: https://www.elastic.co/downloads/elasticsearch
-  - Geoportal was tested with Elasticsearch version 8.8.2
+- Install Elasticsearch (8.x) or OpenSearch 2.14 or higher
+  - Elasticsearch:
+    - Download link: https://www.elastic.co/downloads/elasticsearch
+    - Geoportal was tested with Elasticsearch version 8.8.2
+  - OpenSearch:
+    - Download link: https://opensearch.org/docs/latest/getting-started/quickstart/
+    - Geoportal was tested with OpenSearch version 2.14
   
 - Install Tomcat 9.x
   - Download link: https://tomcat.apache.org/download-90.cgi
