@@ -1,10 +1,14 @@
 ## Configure the Index used by Geoportal Server
 
-This page describes ElasticSearch related configuration within Geoportal Server.
+This page describes how to configure the search index of choice for use by Geoportal Server. 
 
-### Elasticsearch related parameters within Geoportal
+Geoportal Server currently supports both [Elastic](https://www.elastic.co/) and [OpenSearch](https://opensearch.org/) indexes. Both can be run locally on a virtual machine, in a container, or used as a cloud Platform-As-A-Service (PAAS) service offered by the major cloud providers.
 
-This section describes Elasticsearch related parameters within geoportal, the parameters are located in [Tomcat9]/webapps/geoportal/WEB-INF/classes/config/app-context.xml
+OpenSearch is a fork from Elasticsearch with API compatibility (for now) but different licensing models. We leave the choice for index technology up to the implementer of Geoportal Server and will continue to aim to support both.
+
+### Index related parameters within Geoportal
+
+This section describes index related parameters within geoportal, the parameters are located in [Tomcat9]/webapps/geoportal/WEB-INF/classes/config/app-context.xml
 
 
 ```
@@ -37,19 +41,19 @@ This section describes Elasticsearch related parameters within geoportal, the pa
 
 Parameter Name | Description
 -------------- | ------------
-clusterName | The name of the cluster, default value is "elasticsearch", you can specify the name here directly, or you can have a system property named "es_cluster" that define the cluster name.
-indexName | The name of the index in Elasticsearch.
-collectionIndexName | The name of the Stac Collection index in Elasticsearch.
-indexNameIsAlias | If indexName is an alias for the index name. When Geoportal starts for the first time, it will create an Elasticsearch index named "metadata_v1" and aliased as "metadata" by default. If you create a new index in Elasticsearch, just need to change the alias to point to the new index in Elasticsearch.
-autoCreateIndex | If set to "true", index will be created when Geoportal starts.
-allowFileId | If set to "true", you can use the metadata file id as Elasticsearch id, the id will not be used if the id contains forward slash (e.g. in urls).
-mappingsFile | The location of Geoportal mapping defines Elasticsearch mappings.
-nodes |this contain the nodes for Elasticsearch cluster, default is localhost. It can be configured as a system property similar to clusterName above.
+clusterName | The name of the cluster, default value is "elasticsearch", you can specify the name here directly, or you can have a system property named "es_cluster" that defines the cluster name.
+indexName | The name of the index in the search engine context.
+collectionIndexName | The name of the index that stores Collection metadata.
+indexNameIsAlias | If indexName is an alias for the index name. When Geoportal starts for the first time, it will create an index named "metadata_v1" and aliased as "metadata" by default. If for some reason you want to start with a new empty index, change the `indexName` is sufficient.
+autoCreateIndex | If set to "true", index will be created when Geoportal starts and finds the index does not exist.
+allowFileId | If set to "true", you can use the metadata file id as the id in the index, the id will not be used if the id contains forward slash (e.g. in urls).
+mappingsFile | The location of Geoportal mapping defines field mappings for the search engine.
+nodes |this contain the nodes for search index cluster, default is localhost.
 
 ### Configure Geoportal to use Elasticsearch with multiple nodes 
-If you have a cluster with multiple nodes, you can define it in one of two ways:
+Geoportal supports use with a multi-node search index cluster. If you have a cluster with multiple nodes, you can define it in one of two ways:
 
- * Add the following to [Tomcat8]/conf/catalina.properties, es_node is a comma separated list.
+ * Add the following to [Tomcat8]/conf/catalina.properties, es_node is a comma separated list of host names.
    
 ```
 #Geoportal
@@ -69,10 +73,13 @@ es_node=host1,host2
     </beans:property>
   </beans:bean>  
 ```
-### Disable SSL in  Elasticsearch
 
-   Elastic 8.x is by default SSL enabled. To disable SSL in Elastic 8.x, please follow below steps:
- * Local Elasticsearch
+For further information on setting up and configuring a multi-node search cluster, we defer to the documentation of the search engine of choice. 
+
+### Disable SSL in Elasticsearch
+
+Elastic 8.x is by default SSL enabled. To disable SSL in Elastic 8.x, please follow below steps:
+
 ```
 Open <elastic_root>\config\elasticsearch.yml and find the following lines. change 'true' to false
 
@@ -81,37 +88,40 @@ xpack.security.http.ssl.enabled: true
 
 Save the file and restart elasticsearch
 ```
-### Configure Geoportal to use local secured Elasticsearch 
+
+### Configure Geoportal to use local secured index
 ```
 Open app-context.xml
 
 <beans:property name="httpPort" value="9200" />
-<beans:property name="username" value="elastic username" />
-<beans:property name="password" value="elastic password" />
+<beans:property name="username" value="index username" />
+<beans:property name="password" value="index password" />
 <beans:property name="useHttps" value="true" />
 
 ```
 
-### Configure Geoportal to use elastic back-end from AWS OpenSearch
+### Configure Geoportal to use a cloud-hosted index
 
-It is possible to use Geoportal Server with the AWS OpenSearch PAAS elastic service. This opens the possibility to scale your catalog while also minimizing the maintenance you need to do yourself of the elastic cluster.
+It is possible to use Geoportal Server with the AWS OpenSearch or Elastic on Azure PAAS services. This opens the possibility to scale your catalog while also minimizing the maintenance you need to do yourself of the search cluster.
 
-To configure Geoportal Server for use of AWS-based elastic you only need to get the configuration right. In `app-config.xml` set:
+To configure Geoportal Server for use of a cloud-based index, open `app-config.xml` and set:
 
 ```
 <beans:property name="httpPort" value="443" />
-<beans:property name="username" value="your AWS username for elastic" />
-<beans:property name="password" value="your AWS password for elastic" />
+<beans:property name="username" value="your username for the cloud index service" />
+<beans:property name="password" value="your password for the cloud index service" />
 <beans:property name="useHttps" value="true" />
 ...
 <beans:property name="nodes">
-  <!-- The list of host names within the Elasticsearch cluster, one value element per host -->
+  <!-- The list of host names within the cluster, one value element per host -->
   <beans:list>
-    <beans:value>[the open search uri, something like abcdefg-123456.us-west-1.es.amazonaws.com]</beans:value>
+    <beans:value>[the open search uri, something like abcdefg-123456.this-region.es.amazonaws.com]</beans:value>
   </beans:list>
 </beans:property>
 
 ```
+For information on how to deploy the Geoportal Server web application in cloud infrastructure as well, we defer to the documentation of your cloud provider. You will find this typically when doing an Internet search for 'deploy tomcat web application <cloud provider>'. We have successfully deployed Geoportal Server in both Azure and AWS with the index provided there as well.
+
 ### Configure Elasticsearch for aggregate on built in field(_id) 
 This step is only applicable for Elastic 8.x
 
@@ -130,8 +140,8 @@ curl --location --request PUT 'https://4029b37006864504959ec7f6185662ad.westeuro
 --header 'Content-Type: application/json' \
 --header 'Authorization: Basic ...' \
 --data '{
-    "persistent" : {
-        "indices.id_field_data.enabled" : true
+    "persistent": {
+        "indices.id_field_data.enabled": true
     }
 }'
 ```
