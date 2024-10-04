@@ -35,7 +35,7 @@ Learn how to:
 ### Configure and Customize
 Learn how to:
   * [Setup Catalog in an IDE](https://github.com/Esri/geoportal-server-catalog/wiki/Setup-Catalog-in-an-IDE)
-  * [Configure Elasticsearch](https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration)
+  * [Configure the Index](https://github.com/Esri/geoportal-server-catalog/wiki/Index-configuration)
   * Configure security for Geoportal Server Catalog
     * [Configure Security - Simple](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-Simple)
   	 * [Configure Security - LDAP](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-LDAP)
@@ -49,6 +49,7 @@ Learn how to:
   * [Configure to search other catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-to-search-other-catalogs)
   * [Customize and use DCAT](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-Use-DCAT)   
   * [Configure collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
+  * [Configure Geoportal Server as a Spatio-Temporal Asset Catalog (STAC)](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-use-STAC)
   * [Other configurations](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
 
 ### CSW and the INSPIRE Discovery Service
@@ -63,6 +64,7 @@ Learn how to:
 ### Releases and Downloads
 [Click here](https://github.com/Esri/geoportal-server-catalog/releases) for release details.
 
+- 2.7.2 - October 4, 2024
 - 2.7.1 - December 21, 2023
 - 2.7.0 - June 16, 2023
 - 2.6.5 - December 17, 2021
