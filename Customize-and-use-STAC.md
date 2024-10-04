@@ -1,6 +1,8 @@
 ## Customize and use STAC (Version 2.7.2)
 
-This page contains information about the support for Spatio-Temporal Asset Catalogs (STAC) API in Geoportal Server.
+As of 2.7.1 Geoportal Server implements the [Spatio-Temporal Asset Catalogs (STAC)](https://github.com/radiantearth/stac-spec). The SpatioTemporal Asset Catalog (STAC) family of specifications aim to standardize the way geospatial asset metadata is structured and queried. A 'spatiotemporal asset' is any file that represents information about the Earth captured in a certain space and time.
+
+This page contains information about the support for STAC and the corresponding [STAC API](https://github.com/radiantearth/stac-api-spec) in Geoportal Server.
 
 ### Use STAC
 
