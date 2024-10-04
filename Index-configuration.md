@@ -1,4 +1,4 @@
-## Configure Geoportal Server to use Elasticsearch
+## Configure the Index used by Geoportal Server
 
 This page describes ElasticSearch related configuration within Geoportal Server.
 
