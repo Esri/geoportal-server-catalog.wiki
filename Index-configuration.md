@@ -42,8 +42,8 @@ This section describes index related parameters within geoportal, the parameters
 Parameter Name | Description
 -------------- | ------------
 clusterName | The name of the cluster, default value is "elasticsearch", you can specify the name here directly, or you can have a system property named "es_cluster" that defines the cluster name.
-indexName | The name of the index in the search engine context.
-collectionIndexName | The name of the index that stores Collection metadata.
+indexName | The name of the index in the search engine context. **Note**: the index name cannot be 'items'!
+collectionIndexName | The name of the index that stores Collection metadata. **Note**: the collections index name cannot be 'items'!
 indexNameIsAlias | If indexName is an alias for the index name. When Geoportal starts for the first time, it will create an index named "metadata_v1" and aliased as "metadata" by default. If for some reason you want to start with a new empty index, change the `indexName` is sufficient.
 autoCreateIndex | If set to "true", index will be created when Geoportal starts and finds the index does not exist.
 allowFileId | If set to "true", you can use the metadata file id as the id in the index, the id will not be used if the id contains forward slash (e.g. in urls).
