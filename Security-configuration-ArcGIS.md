@@ -10,8 +10,18 @@ This page describes how to configure Geoportal Server to use ArcGIS Online or Po
 ```
   <!-- <beans:import resource="authentication-arcgis.xml"/> -->
 ```
-    
-### 3. Update authentication-arcgis.xml with parameters for Portal for ArcGIS/ArcGIS Online
+
+### 3. Create Groups
+Create groups for administrators and publishers in ArcGIS Online/Portal for ArcGIS. Make the right users member of these groups.
+
+### 4. Create Portal Roles
+Create a role for administrators and publishers in ArcGIS Online/Portal for ArcGIS. Use the same prefix for the role name (for example 'ROLE_') and follow this by the 2 role names: 'ROLE_ADMIN' and 'ROLE_PUBLISHER'. The suffixes are the same as the roles used in `app-security.xml` in the `access` attribute value.
+
+Assign the Portal role to the right users.
+
+When these users sign into Geoportal Server using their ArcGIS Online/Portal account, they will get these roles assigned and Geoportal Server will show the appropriate functionality for the assigned role.
+
+### 5. Update authentication-arcgis.xml with parameters for Portal for ArcGIS/ArcGIS Online
 
 #### server settings
 This section defines the server connection parameters  
