@@ -11,7 +11,7 @@ This page describes how to configure Geoportal Server to use ArcGIS Online or Po
   <!-- <beans:import resource="authentication-arcgis.xml"/> -->
 ```
 
-### 3. Create Groups
+### 3. Create Portal Groups
 Create groups for administrators and publishers in ArcGIS Online/Portal for ArcGIS. Make the right users member of these groups.
 
 ### 4. Create Portal Roles
