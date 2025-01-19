@@ -24,9 +24,9 @@ To avoid configuration issues, make sure that the web server, ArcGIS and Tomcat 
 
 Note: The example configuration is installed on a Windows machine with IIS listening to https on the default port 443. Geoportal runs in Tomcat listening to https on port 8443. ArcGIS Server and ArcGIS Portal is provided via IIS using ArcGIS WebAdaptor (and use the default native https ports 6443 and 7443).
 
-#### Setup a local version of ArcGIS JavaScript API (JSAPI)
+#### Setup a local version of ArcGIS Maps SDK for JavaScript (JSAPI)
 
-* Please visit <https://developers.arcgis.com/javascript/3/jshelp/intro_accessapi.html> for more information about the JSAPI, and download and installation instructions. The supported version 3.36.
+* Please visit <https://developers.arcgis.com/javascript/3/jshelp/intro_accessapi.html> for more information about the JSAPI, and download and installation instructions. The supported version of the JSAPI is from 3.36 up to 3.46.
 * Ensure the `init.js` is set as the default file for the virtual directory for the JSAPI.
   
   * For IIS, the instructions are available [online via Microsoft](https://support.microsoft.com/en-us/help/320051/how-to-configure-the-default-document-in-internet-information-services).
