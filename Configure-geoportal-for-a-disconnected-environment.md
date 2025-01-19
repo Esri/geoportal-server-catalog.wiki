@@ -7,7 +7,7 @@ For instruction about configuring geoportal server harvester for disconnected en
 #### Prerequisites
 
 * Install a local web server to host external resources normally available online.
-* Setup a local ArcGIS Enterprise (including a ArcGIS Server and Portal for ArcGIS) instance. Geoportal has been verified to work with version 10.9.1.
+* Setup a local ArcGIS Enterprise (including a ArcGIS Server and Portal for ArcGIS) instance. Geoportal has been verified to work with version 10.9.1 and up.
 
   * Publish a ArcGIS Server service to be used as basemap
   * Configure Portal for ArcGIS to use the locally published basemap as default.
