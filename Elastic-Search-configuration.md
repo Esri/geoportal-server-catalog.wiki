@@ -19,8 +19,8 @@ Change localhost to fully qualified domain name if required
   </beans:property>
 ```
 
-### Configure Elasticsearch for aggregate on built-in-field _id. This is only applicable for Elastic 8.x
-This is mandatory configuration for Geoportal
+### Configure Elasticsearch 8.x for aggregate on built-in-field _id. 
+This is mandatory configuration for Geoportal only for Elastic 8.x
 
 Open elasticSearch.yml
 ```
