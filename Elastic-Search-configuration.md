@@ -19,7 +19,7 @@ Change localhost to fully qualified domain name if required
   </beans:property>
 ```
 
-### Configure Elasticsearch for aggregate on built-in-field _id
+### Configure Elasticsearch for aggregate on built-in-field _id. This is only applicable for Elastic 8.x
 This is mandatory configuration for Geoportal
 
 Open elasticSearch.yml
@@ -27,7 +27,7 @@ Open elasticSearch.yml
 indices.id_field_data.enabled: true
 ```
 
-For update in AWS Opensearch
+AWS Opensearch: Optional. If Geoportal gives any error related to field_data then apply below setting, otherwise, do not apply
 ```
 curl --location --request PUT 'https://opensearch_fqdn/_cluster/settings' \
 --header 'Content-Type: application/json' \
