@@ -27,25 +27,31 @@ file** . And select geoportal/doc/aws-serverless/deployment-package.zip and **Sa
 Next, you need to configure the permissions in openSearch Serverless’s data access policy to let the Lambda function access the collection.
 
 1. On the Lambda console, navigate to your function.
-2. On the Configuration tab, in the Permissions section,
-   under Execution role, copy the value for Role name.
+2. On the Configuration tab, in the Permissions section, under Execution role, copy the value for Role name.
+
 ![](assets/20250128_130100_image.png)Description
 3. Add this role name as one of the principals of your movie-search collection’s data access policy.
 Principals can be [AWS Identity and Access
 Management](http://aws.amazon.com/iam) (IAM) users, role ARNs, or SAML identities. These principals must be within the current AWS account.
 ![](assets/20250128_130528_image.png)
-After you add the role name as a principal, you can see the role ARN updated in your rule, as shpwn in below screenshot.
+After you add the role name as a principal, you can see the role ARN updated in your rule, as shown in below screenshot.
+
 Now you can grant collection and index permissions to this principal.
+
 For more details about data access policies, refer to [Data access control for Amazon OpenSearch Serverless](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-data-access.html).
+
 Skipping this step or not running it correctly will result in permission errors, and your Lambda code won’t be able to query the Geoportal catalog.
 
 ![](assets/20250128_131105_image.png)
+
 **Edit Role of lambda function**
 1. On the Lambda console, navigate to your function.
 2. On the Configuration tab, in the Permissions section, Click on Execution role
    ![](assets/20250128_131146_image.png)
 3. Open Permission Policies![](assets/20250128_131212_image.png)
+
 Add below permission
+
 {
 "Sid": "VisualEditor0",
 "Effect": "Allow",
@@ -103,11 +109,13 @@ The API Gateway console lets you deploy an API by creating a deployment and asso
 2. For **Deployment stage** choose **New Stage** and name the stage opensearch-api-test.
 3. Choose **Deploy.**
 4. Configure the following settings in the stage editor, then choose **Save Changes** :
+
 |  **Setting**       |  **Value**  |
 | --------------------- | -------------- |
 |  Enable throttling  |  Yes         |
 |  Rate               |  1000        |
 |  Burst              |  500         |
+
 ![](assets/20250128_131503_image.png)
 Note down the invoke URL and configure this in app-context.xml
 
