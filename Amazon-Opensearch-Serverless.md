@@ -130,3 +130,16 @@ Note down the invoke URL and configure this in app-context.xml
 
 <beans:property name=*"awsAPIGatewayEndpoint"* value=*" "* /> <!-- API gateway endpoint -->
 
+# Configure app-context.xml
+```
+   <beans:property name="engineType" value="opensearch"/> <!-- null | opensearch | elasticsearch -->		
+	<beans:property name="awsOpenSearchType" value="serverless "/> <!-- null for all other types of Opensearch | serverless | managed -->
+	<!--If awsOpenSearchType = serverless, uncomment and configure awsOpenSearchRegion ( null | valid AWS region),
+		awsOpenSearchAccessKeyId, awsOpenSearchSecretAccessKey and awsAPIGatewayEndpoint (API gateway endpoint) 
+		https://github.com/Esri/geoportal-server-catalog/tree/master/geoportal/doc/aws-serverless -->
+	
+	<beans:property name="awsOpenSearchRegion" value="${gpt_awsRegion}"/> 
+	<beans:property name="awsOpenSearchAccessKeyId" value="${gpt_awsAccessKeyID}"/>
+	<beans:property name="awsOpenSearchSecretAccessKey" value="${gpt_awsSecretAccessKey}"/>
+	<beans:property name="awsAPIGatewayEndpoint" value=""/>  	
+```
