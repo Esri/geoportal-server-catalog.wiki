@@ -3,13 +3,17 @@
 This page describes how to configure Elastic Search for Geoportal.
 
 ### Configure Geoportal to use secured elastic search
+
 Open app-context.xml and enter username and password
+
 ```
   <beans:property name="useHttps" value="true" /> 
   <beans:property name="username" value="" />
   <beans:property name="password" value="" /> 
 ```
+
 Change localhost to fully qualified domain name if required
+
 ```
    <beans:property name="nodes">
 	<!-- The list of host names within the Elasticsearch cluster, one value element per host -->
@@ -19,15 +23,18 @@ Change localhost to fully qualified domain name if required
   </beans:property>
 ```
 
-### Configure Elasticsearch 8.x for aggregate on built-in-field _id. 
+### Configure Elasticsearch 8.x for aggregate on built-in-field _id.
+
 This is mandatory configuration for Geoportal only for Elastic 8.x
 
 Open elasticSearch.yml
+
 ```
 indices.id_field_data.enabled: true
 ```
 
 AWS Opensearch: Optional. If Geoportal gives any error related to field_data then apply below setting, otherwise, do not apply
+
 ```
 curl --location --request PUT 'https://opensearch_fqdn/_cluster/settings' \
 --header 'Content-Type: application/json' \
@@ -40,10 +47,12 @@ curl --location --request PUT 'https://opensearch_fqdn/_cluster/settings' \
 ```
 
 ### Configure Geoportal to use AWS opensearch
+
 Open app-context.xml and configure port, credentials and opensearch_fqdn
+
 ```
    <beans:property name="httpPort" value="443" />
-	
+
   <beans:property name="useHttps" value="true" /> 
   <beans:property name="username" value="" />
   <beans:property name="password" value="" />
@@ -54,15 +63,19 @@ Open app-context.xml and configure port, credentials and opensearch_fqdn
 	  <beans:value>${es_node:opensearch_fqdn}</beans:value> 
 	</beans:list>
   </beans:property>
-```	
+```
+
+### Configure Geoportal to use Amazon Opensearch Serverless
+
+[[Amazon-Opensearch-Serverless]]
 
 ### Support non secure (http) Elastic instance
 
 Elastic 8.x supports https by default. To use non secure (http), follow below configuration
-1.  Disable SSL : https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration#disable-ssl-in--elasticsearch
-2.  Open app-context.xml 
+
+1. Disable SSL : https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration#disable-ssl-in--elasticsearch
+2. Open app-context.xml
+
 ```
    <beans:property name="useHttps" value="false" /> 
 ```
-
-
