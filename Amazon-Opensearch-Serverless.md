@@ -2,8 +2,11 @@
 
 This page describes how to configure Amazon Opensearch Serverless for Geoportal. Below steps will outline the procedure for configuring Amazon API Gateway, Amazon Lambda and Amazon Opensearch Serverless for Geoportal Catalog UI.
 ![](assets/20250128_125616_image.png)
+
 # Create and deploy the Lambda function
+
 To create your function using the Lambda console
+
 1. Navigate to the Lambda console at [https://console.aws.amazon.com/lambda/home](https://console.aws.amazon.com/lambda/home).
    On the left navigation pane, choose **Functions** .
 2. Select **Create function** .
@@ -29,7 +32,7 @@ Next, you need to configure the permissions in openSearch Serverless’s data ac
 1. On the Lambda console, navigate to your function.
 2. On the Configuration tab, in the Permissions section, under Execution role, copy the value for Role name.
 
-![](assets/20250128_130100_image.png)Description
+![](assets/20250128_130100_image.png)
 3. Add this role name as one of the principals of your movie-search collection’s data access policy.
 Principals can be [AWS Identity and Access
 Management](http://aws.amazon.com/iam) (IAM) users, role ARNs, or SAML identities. These principals must be within the current AWS account.
@@ -42,9 +45,10 @@ For more details about data access policies, refer to [Data access control for A
 
 Skipping this step or not running it correctly will result in permission errors, and your Lambda code won’t be able to query the Geoportal catalog.
 
-![](assets/20250128_131105_image.png)
+![](assets/20250128_151641_image.png)
 
 **Edit Role of lambda function**
+
 1. On the Lambda console, navigate to your function.
 2. On the Configuration tab, in the Permissions section, Click on Execution role
    ![](assets/20250128_131146_image.png)
@@ -61,8 +65,11 @@ Add below permission
 ],
 "Resource": "*"
 }
+
 # Create the API in API Gateway
+
 To create your API using the API Gateway console
+
 1. Navigate to the API Gateway console at [https://console.aws.amazon.com/apigateway/home](https://console.aws.amazon.com/apigateway/home).
    On the left navigation pane, choose APIs.
 2. Locate REST API (not private) and choose Build.
@@ -85,7 +92,7 @@ To create your API using the API Gateway console
 |  Use default timeout           |  Yes                |
 
 9. Configure the method request
-Choose Method Request and configure the following settings:
+   Choose Method Request and configure the following settings:
 
 |  Setting            |  Value  |
 | --------------------- | --------- |
@@ -104,7 +111,9 @@ Under URL Query String Parameters, choose Add query string and configure the fol
 the POST resource. Under **Advanced** , set **Access-Control-Allow-Credentials** to 'true'.
 
 # Deploy the API and configure a stage
+
 The API Gateway console lets you deploy an API by creating a deployment and associating it with a new or existing stage.
+
 1. Choose **Actions** and **Deploy API** .
 2. For **Deployment stage** choose **New Stage** and name the stage opensearch-api-test.
 3. Choose **Deploy.**
@@ -120,3 +129,4 @@ The API Gateway console lets you deploy an API by creating a deployment and asso
 Note down the invoke URL and configure this in app-context.xml
 
 <beans:property name=*"awsAPIGatewayEndpoint"* value=*" "* /> <!-- API gateway endpoint -->
+
