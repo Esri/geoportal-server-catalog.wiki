@@ -20,9 +20,10 @@ To create your function using the Lambda console
 
 Keep all other default options and choose **Create function** .
 
-4. In the **Code source** section of the function summary page,
-   choose the **Upload from** dropdown and select **.zip
-file** . And select geoportal/doc/aws-serverless/deployment-package.zip and **Save** .
+4. Download https://github.com/Esri/geoportal-server-catalog/blob/master/geoportal/doc/aws-serverless/deployment-package.zip
+
+   In the **Code source** section of the function summary page,
+   choose the **Upload from** dropdown and select **.zipfile** . Select above downloaded zip and **Save** .
 5. The *handler* is the method in your function code that processes events. Under **Runtime settings** , choose **Edit** and change the handler name according to the name of the file in your deployment package where the Lambda function is located. Since your file is   named opensearch-lambda.py, rename the handler to *opensearch-lambda* .lambda_handler.
    For more information, see [Lambda
    function handler in Python](https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html).
