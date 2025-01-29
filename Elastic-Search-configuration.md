@@ -66,7 +66,7 @@ Open app-context.xml and configure port, credentials and opensearch_fqdn
 ```
 
 ### Use Encrypted password for Elastic/Opensearch
-Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/master/geoportal/doc/encrypt_password. This utility can be used to generate encrypted password using AES/CBC/PKCS5Padding algorithm
+Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/master/geoportal/doc/encrypt_password. This utility can be used to generate encrypted password using AES 256 symmetric encryption algorithm.
 
 1. Unzip EncryptPassword.zip in C or D drive.
 2. Open command prompt
