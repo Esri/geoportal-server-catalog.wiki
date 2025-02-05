@@ -88,7 +88,7 @@ To create your API using the API Gateway console
 | -------------------------------- | --------------------- |
 |  Integration type              |  Lambda function    |
 |  Use Lambda proxy integration  |  Yes                |
-|  Lambda region                 |  *us-east-1*       |
+|  Lambda region                 |  *AWS region*       |
 |  Lambda function               |  opensearch-lambda  |
 |  Use default timeout           |  Yes                |
 
