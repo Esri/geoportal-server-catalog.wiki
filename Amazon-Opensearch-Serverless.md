@@ -34,7 +34,7 @@ Next, you need to configure the permissions in openSearch Serverless’s data ac
 2. On the Configuration tab, in the Permissions section, under Execution role, copy the value for Role name.
 
 ![](assets/20250128_130100_image.png)
-3. Add this role name as one of the principals of your movie-search collection’s data access policy.
+3. Add this role name as one of the principals of your collection’s data access policy.
 Principals can be [AWS Identity and Access
 Management](http://aws.amazon.com/iam) (IAM) users, role ARNs, or SAML identities. These principals must be within the current AWS account.
 ![](assets/20250128_130528_image.png)
