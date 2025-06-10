@@ -1,5 +1,6 @@
 ## Installation Information 
-* [[Installing-Geoportal-Server-2.7.2]] **Available as of October 4, 2024!**
+* [[Installing-Geoportal-Server-3.0.0]] **Coming Soon!**
+* [[Installing-Geoportal-Server-2.7.2]]
 * [[Installing-Geoportal-Server-2.7.1]] 
 * [[Installing-Geoportal-Server-2.7.0 patch 1]]
 * [[Installing-Geoportal-Server-2.6.5]]
