@@ -72,6 +72,9 @@ validationRules|rule definition string:<br/>rule_type ::= <type_unique> \| <type
 fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_field_name<br/>stac_field_name=index_field_name ::= name + [_txt \| _s \| _b \| _i \| _l \| _f \| _d \| _dt \| _cat ]<br/>_txt ::= free text field<br/>_s ::= keyword field<br/>_b ::= boolean field<br/>_i ::= integer field<br/>_l ::= long field<br/>_f ::= float field<br/>_d ::= double field<br/>_dt ::= date field: e.g. 2025-01-16T11:35:56.732Z<br/>_cat ::= hierarchical category field: e.g. continent > country > state/province > county/municipality > city > neighborhood ...<br/>          
 
 ### Multiple Geometries per STAC Item
+
+```TO DO```
+
 ### Use of Environment Variables
 
 Note that it is possible to drive the STAC settings using environment variables. In order for a value for a configuration setting to be taken from an environment variable, change the `beans:property` value from `the_value` to `${environment_variable_name:the_value}`. The ${a:b} notation signals the Spring framework to look for the environment variable environment_variable. If it exists (for the account the Tomcat server runs in) then its value will be used, otherwise the value after the colon will be used.
