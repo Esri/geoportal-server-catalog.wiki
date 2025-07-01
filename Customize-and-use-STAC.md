@@ -1,14 +1,14 @@
-## Customize and use STAC (Version 2.7.2)
+## Introduction
 
-As of 2.7.1 Geoportal Server implements the [Spatio-Temporal Asset Catalogs (STAC)](https://github.com/radiantearth/stac-spec). The SpatioTemporal Asset Catalog (STAC) family of specifications aim to standardize the way geospatial asset metadata is structured and queried. A 'spatiotemporal asset' is any file that represents information about the Earth captured in a certain space and time.
+As of 2.7.1 Geoportal Server implements [Spatio-Temporal Asset Catalogs (STAC)](https://github.com/radiantearth/stac-spec). The STAC family of specifications aim to standardize the way geospatial asset metadata is structured and queried. A 'spatiotemporal asset' is any file that represents information about the Earth captured in a certain space and time. Geoportal Server 3.0.1 adds various capabilities to its support for STAC.
 
 This page contains information about the support for STAC and the corresponding [STAC API](https://github.com/radiantearth/stac-api-spec) in Geoportal Server.
 
-### Use STAC
+## Use STAC
 
 Access the url at http://servername:8080/geoportal/stac, it will show the STAC landing page. From here, you can access the collections end point, and dive further into a collection and its items. The implemented STAC API is accessible via the API tab in the Geoportal application.
 
-### Populating the index for STAC use
+## Populating the index for STAC use
 
 STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. A couple notes:
 * If you want to support STAC collections, please follow below steps:
@@ -18,21 +18,65 @@ STAC items are GeoJSON Feature documents and can be directly published to Geopor
 1. Sample collection https://github.com/radiantearth/stac-spec/blob/master/examples/collection-only/collection.json
     
 * If you want the thumbnail of the STAC item to show in the Geoportal search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
-* Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descrptions of your STAC.
+* Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descriptions of your STAC.
 
-### Configure Geoportal Server to enable the STAC transaction extension:
-```
-app-context.xml
+## Configure Geoportal Server for STAC
 
-  <beans:property name="numStacFeaturesAddItem" value="500" />
-  <beans:property name="validateStacFields" value="false" />
+### Configuration Options in app-context.xml 
+
+The following are parameters available in `app-context.xml` that affect the behavior and capabilities for STAC in Geoportal Server. Below the list for 3.0.1:
+
 ```
+  <beans:bean id="stacContext" class="com.esri.geoportal.service.stac.StacContext">
+    <beans:property name="statusFld" value="${gpt_statusFld:status}"/>    
+    <beans:property name="numStacFeaturesAddItem" value="${gpt_numStacFeaturesAddItem:500}" />
+    <beans:property name="validateStacFields" value="${gpt_validateStacFields:true}" />
+    <beans:property name="canStacAutogenerateId" value="${gpt_canStacAutogenerateId:true}" />
+    <beans:property name="canStacGeomTransform" value="${gpt_canStacGeomTransform:false}" />
+    <beans:property name="canStacAutogenerateBbox" value="${gpt_canStacAutogenerateBbox:true}" />
+    <beans:property name="stacBboxSize" value="${gpt_stacBboxSize:0.00001}" />    
+    <beans:property name="geomWKTField" value="${gpt_geomWKTField:}" />
+    <beans:property name="geomCRSField" value="${gpt_geomCRSField:}" /> 
+    <beans:property name="validationRules">
+      <beans:list>
+        <beans:value>unique|properties.fieldname</beans:value>
+        <beans:value>intersects_collection</beans:value>          
+        <beans:value>unique|properties.xom:edp_equip_id</beans:value>
+        <beans:value>intersects_collection</beans:value>
+        <beans:value>geometry_source_matches</beans:value>
+        <beans:value>match_expression |id,^[A-Za-z0-9_-]+$</beans:value>
+        <beans:value>mandatory_fields|properties.datetime</beans:value>
+      </beans:list> 
+    </beans:property>
+    <beans:property name="fieldMappings">
+      <beans:list>
+        <beans:value>prefix:stac_property=index_field_with_suffix</beans:value>
+      </beans:list>
+    </beans:property>
+  </beans:bean>  
+```
+
+
 Parameter Name | Description
 -------------- | ------------
+statusFld| Name of a STAC item properties field used to indicate the status of a STAC item (draft, final or active, inactive or any other status indicator for the specific implementation.
 numStacFeaturesAddItem| Number of features allowed in FeatureCollection in POST request to prevent service timeout.
 validateStacFields| validate feature in POST and PUT request as per https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md. default is false.
+canStacAutogenerateId|
+canStacGeomTransform|
+canStacAutogenerateBbox|
+stacBboxSize|    
+geomWKTField|
+geomCRSField| 
+validationRules|rule definition string:<br/>rule_type ::= <type_unique> \| <type_intersects_collection><br/>type_unique ::= 'unique \| ' <field1_name>,<field2_name>,...,<fieldN_name><br/>type_intersects_collection ::= 'intersects_collection'<br/>type_geometry_source_matches ::= 'geometry_source_matches'<br/>type_match_expression ::= match_expression \| <field_name>,<reg_expression><br/>type_mandatory_fields ::= mandatory_fields \| <field_name1>,<field_name2><br/>
+fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_field_name<br/>stac_field_name=index_field_name ::= name + [_txt \| _s \| _b \| _i \| _l \| _f \| _d \| _dt \| _cat ]<br/>_txt ::= free text field<br/>_s ::= keyword field<br/>_b ::= boolean field<br/>_i ::= integer field<br/>_l ::= long field<br/>_f ::= float field<br/>_d ::= double field<br/>_dt ::= date field: e.g. 2025-01-16T11:35:56.732Z<br/>_cat ::= hierarchical category field: e.g. continent > country > state/province > county/municipality > city > neighborhood ...<br/>          
 
- ### Security in STAC Service
+### Use of Environment Variables
+
+Note that it is possible to drive the STAC settings using environment variables. In order for a value for a configuration setting to be taken from an environment variable, change the `beans:property` value from `the_value` to `${environment_variable_name:the_value}`. The ${a:b} notation signals the Spring framework to look for the environment variable environment_variable. If it exists (for the account the Tomcat server runs in) then its value will be used, otherwise the value after the colon will be used.
+
+
+## Security in STAC Service
 The STAC Transaction service is secured similar to the Geoportal application itself:
 http://servername:8080/geoportal/stac/collections/** are secured by Spring oAuth. 
 For simple Authentication, generate token and then append token to request.
