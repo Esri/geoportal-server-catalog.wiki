@@ -61,16 +61,17 @@ Parameter Name | Description
 -------------- | ------------
 statusFld| Name of a STAC item properties field used to indicate the status of a STAC item (draft, final or active, inactive or any other status indicator for the specific implementation.
 numStacFeaturesAddItem| Number of features allowed in FeatureCollection in POST request to prevent service timeout.
-validateStacFields| validate feature in POST and PUT request as per https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md. default is false.
-canStacAutogenerateId|
-canStacGeomTransform|
-canStacAutogenerateBbox|
-stacBboxSize|    
-geomWKTField|
-geomCRSField| 
+validateStacFields| Validate feature in POST and PUT request as per https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md. 
+canStacAutogenerateId| If true, Geoportal Server will generate and assign a unique STAC item identifier to a new item as it is being added to the catalog that does not have an id in the STAC item body. If not true, STAC items without an id will be rejected.
+canStacGeomTransform| If true, Geoportal Server can generate STAC items in coordinate reference systems (CRS) different from the default EPSG:4326. To support geometry transformations, an ArcGIS GIS Server Geometry Service needs to be accessible to the Geoportal Server.
+canStacAutogenerateBbox| If true, Geoportal Server will generate a bounding box when a STAC item is submitting with a geometry field, but not the associated bbox field.
+stacBboxSize| When allowing Geoportal Server to generate a `bbox` for a STAC item, set this value to be the 'radius' of the bbox generated for Point geometries. The bounding coordinates of the bbox will be set this distance away from the submitted Point geometry. For Polyline or Polygon geometries, the `stacBboxSize` is unused and instead the bbox will be determined based on minimum and maximum bounding coordinates of the geometry.
+geomWKTField| For some applications, there is the possibility to store one or more geometries of different types in the same STAC item. These geometries are stored a well-known-text (WKT) strings in a STAC item property named based on the `geomWKTField` value. See the more detailed explanation below.
+geomCRSField| When submitting/requesting STAC items in CRS different from the default EPSG:4326, the CRS of the request is included in this STAC Item property.
 validationRules|rule definition string:<br/>rule_type ::= <type_unique> \| <type_intersects_collection><br/>type_unique ::= 'unique \| ' <field1_name>,<field2_name>,...,<fieldN_name><br/>type_intersects_collection ::= 'intersects_collection'<br/>type_geometry_source_matches ::= 'geometry_source_matches'<br/>type_match_expression ::= match_expression \| <field_name>,<reg_expression><br/>type_mandatory_fields ::= mandatory_fields \| <field_name1>,<field_name2><br/>
 fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_field_name<br/>stac_field_name=index_field_name ::= name + [_txt \| _s \| _b \| _i \| _l \| _f \| _d \| _dt \| _cat ]<br/>_txt ::= free text field<br/>_s ::= keyword field<br/>_b ::= boolean field<br/>_i ::= integer field<br/>_l ::= long field<br/>_f ::= float field<br/>_d ::= double field<br/>_dt ::= date field: e.g. 2025-01-16T11:35:56.732Z<br/>_cat ::= hierarchical category field: e.g. continent > country > state/province > county/municipality > city > neighborhood ...<br/>          
 
+### Multiple Geometries per STAC Item
 ### Use of Environment Variables
 
 Note that it is possible to drive the STAC settings using environment variables. In order for a value for a configuration setting to be taken from an environment variable, change the `beans:property` value from `the_value` to `${environment_variable_name:the_value}`. The ${a:b} notation signals the Spring framework to look for the environment variable environment_variable. If it exists (for the account the Tomcat server runs in) then its value will be used, otherwise the value after the colon will be used.
