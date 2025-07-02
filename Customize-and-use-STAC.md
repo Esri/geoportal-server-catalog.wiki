@@ -73,7 +73,37 @@ fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_
 
 ### Multiple Geometries per STAC Item
 
-```TO DO```
+The Geoportal Server STAC implementation allows for storing multiple geometries for each STAC item. The field defined by `geomWKTField` is a dictionary of geometries of different type. The allows the following keys: `point`, `multilinestring`, `polygon`, `polyhedral`. These keys correspond to well-known text [https://en.wikipedia.org/wiki/Well-known_text_representation_of_geometry]((WKT) geometry types). The value of each key in the dictionary needs to be WKT encoding of the geometry of the STAC Item.
+
+When submitting a new STAC Item, the client application may submit one or more geometries in WKT. If the client application submits a polyhedral geometry, Geoportal Server will (re)generate a point and polygon geometries (in WKT) from the submitted polyhedral. The point geometry is determined as the average of the x, y, and z coordinates and the polygon as the footprint of the polyhedral. Polyhedrals are useful to represent the geometry of a STAC Item as a box, cylinder or other volumetric shape. Multilinestring geometries are useful to represent geometries in the shape of a T, H, or Y.
+
+The field defined by `geomCRSField` indicates the CRS used for all geometry fields in the STAC Item. STAC clients may submit STAC Items in different CRS. Geoportal Server transforms the geometries to the internally stored CRS (EPSG:4326) as part of the ingest workflow.
+
+When requesting STAC Items in a CRS different than EPSG:4326 (assuming `canStacGeomTransform==true`), the return JSON is technically not compliant with the GeoJSON spec (since that limits `geometry` and `bbox` fields to EPSG:4326). The ability to submit/request STAC Items with geometries in different CRS is provided as a convenience to STAC client applications.
+
+Example:
+```
+"crs": "<CRS identifier here>",
+"geometry_wkt": {
+    "point": {
+       "wkt": "POINT Z (30 20 8)",
+       "update_date": "2025-07-02T08:49:17Z"
+    },
+    "multilinestring": {
+       "wkt": "MULTILINESTRING Z ((30 10 0, 10 30 10, 40 40 20))"
+       "update_date": "2025-07-02T08:49:17Z"
+    },
+    "polygon": {
+       "wkt": "POLYGON Z ((30 10 0, 40 40 10, 20 40 20, 10 20 40, 30 10 0))"
+       "update_date": "2025-07-02T08:49:17Z"
+    },
+    "polyhedral": {
+       "wkt": "POLYHEDRALSURFACE Z ( PATCHES ((-4.0730481686 ... 5471 3.068316 -17.81317)))",
+       "update_date": "2025-07-02T08:49:17Z"
+    }
+}
+```
+
 
 ### Use of Environment Variables
 
