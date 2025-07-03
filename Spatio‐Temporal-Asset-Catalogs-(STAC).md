@@ -4,8 +4,8 @@ As of 2.7.1 Geoportal Server implements [Spatio-Temporal Asset Catalogs (STAC)](
 
 This page contains information about the support for STAC and the corresponding [STAC API](https://github.com/radiantearth/stac-api-spec) in Geoportal Server.
 
-* [Configure Geoportal Server for STAC](#)
-* [The STAC API](#)
+* [Configure Geoportal Server for STAC](#configure-geoportal-server-for-stac)
+* [The STAC API](#the-stac-api)
 
 ## Configure Geoportal Server for STAC
 
