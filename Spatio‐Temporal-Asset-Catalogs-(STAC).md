@@ -144,6 +144,10 @@ Access the URL at http://servername:8080/geoportal/stac, it will show the STAC A
 
 Geoportal Server implements the base STAC API as well as the transaction API extension. This means creating, updating, deleting, reading, and searching for STAC Items and Collections is all available via Geoportal Server's STAC implementation.
 
+### API Panel
+
+In the API panel, the STAC API is included. Each of the operations (not limited to STAC API) can be used from this page.
+
 **Note**: If you change the context name of Geoportal Server, make sure to update `/geoportal3/api/gpt_api.json` and set `basePath` to the context name of your webapp.
 
 View of the [https://www.example.com/geoportal/#apiPanel](STAC API as included in the API panel):
