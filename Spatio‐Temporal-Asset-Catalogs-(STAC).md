@@ -141,6 +141,14 @@ Note that it is possible to drive the STAC settings using environment variables.
 
 Access the URL at http://servername:8080/geoportal/stac, it will show the STAC API landing page. From here, you can access the collections end point, and dive further into a collection and its items. The implemented STAC API is accessible via the API tab in the Geoportal application.
 
+Geoportal Server implements the base STAC API as well as the transaction API extension. This means creating, updating, deleting, reading, and searching for STAC Items and Collections is all available via Geoportal Server's STAC implementation.
+
+**Note**: If you change the context name of Geoportal Server, make sure to update `/geoportal3/api/gpt_api.json` and set `basePath` to the context name of your webapp.
+
+View of the [https://www.example.com/geoportal/#apiPanel](STAC API as included in the API panel):
+![image](https://github.com/user-attachments/assets/9c8870a0-6923-44ae-84ed-1217fb183850)
+
+
 ### Security in STAC Service
 The STAC Transaction service is secured similar to the Geoportal application itself:
 http://servername:8080/geoportal/stac/collections/** are secured by Spring oAuth. 
