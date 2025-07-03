@@ -6,6 +6,7 @@ This page contains information about the support for STAC and the corresponding 
 
 * [Configure Geoportal Server for STAC](#configure-geoportal-server-for-stac)
 * [The STAC API](#the-stac-api)
+* [Populating STAC](#populating-stac)
 
 ## Configure Geoportal Server for STAC
 
@@ -168,14 +169,40 @@ POST http://localhost:8080/geoportal/stac/collections/{collectionID}/items?acces
 ```
 
 
-## Populating the index for STAC use
+## Populating STAC
 
-STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. 
+Populating STAC with Collections and Items uses [the STAC API](#the-STAC-API). This RESTful API can be accessed from any scripting language, but so far Python appears the most popular. This in part because ArcGIS Pro is a common environment from where STAC may be populated based on satellite imagery, oriented imagery, feature classes, etc.
 
-1. Add Collection using POST request for http://localhost:8080/geoportal/stac/collections
-1. Collection Specification https://github.com/radiantearth/stac-spec/blob/master/collection-spec/collection-spec.md
-1. Sample collection https://github.com/radiantearth/stac-spec/blob/master/examples/collection-only/collection.json
-    
-* If you want the thumbnail of the STAC item to show in the Geoportal search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
-* Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descriptions of your STAC.
+The STAC API uses the different HTTP operations (GET, POST, PUT, PATCH, DELETE) for the different operations.
+
+### STAC Collections
+
+The main organizational element of STAC is the "collection". While STAC does not prescribe how collections are created, consider things that have something in common: a construction project, an asset inspection program, a satellite/drone platform, etc. All STAC Items are part of a (one) collection.
+
+This means that before submitting STAC Items, you will need to create the STAC Collection to Geoportal Server. You have two options for this:
+* Use the [STAC API](#the-stac-api).
+* Interactively add a collection using the Collections page (new in Geoportal Server 3.0.1).
+
+### STAC Items
+
+STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. A basic use of Python to publish new STAC Items or update existing ones is as follows:
+
+```
+def add_item(stac_json):
+    stac_text = json.dumps(stac_json)
+    result = http.request('POST', f'https://www.example.com/geoportal/stac/collections/example_collection/items', body=stac_text, headers=headers)
+    return result
+
+def update_item(stac_json):
+    stac_id = stac_json['id']
+    stac_text = json.dumps(stac_json)
+    result = http.request('PUT', f'https://www.example.com/tva/stac/collections/example_collection/items/{stac_id}', body=stac_text, headers=headers)
+    return result
+```
+
+Adding a new STAC Item happens on the Collections .../items API, while updating a STAC Item happens on the STAC Item API itself. 
+
+Notes:
+* If you want the thumbnail of the STAC item to show in the Geoportal Server search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
+* When working with large data files, it is recommended to convert the data to cloud-optimized formats (like COG).
 
