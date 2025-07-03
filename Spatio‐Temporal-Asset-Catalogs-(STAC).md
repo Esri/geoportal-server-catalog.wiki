@@ -4,28 +4,55 @@ As of 2.7.1 Geoportal Server implements [Spatio-Temporal Asset Catalogs (STAC)](
 
 This page contains information about the support for STAC and the corresponding [STAC API](https://github.com/radiantearth/stac-api-spec) in Geoportal Server.
 
-## Use STAC
-
-Access the url at http://servername:8080/geoportal/stac, it will show the STAC landing page. From here, you can access the collections end point, and dive further into a collection and its items. The implemented STAC API is accessible via the API tab in the Geoportal application.
-
-## Populating the index for STAC use
-
-STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. A couple notes:
-* If you want to support STAC collections, please follow below steps:
-1. Set `supportsCollections` to true in app-config.xml.
-1. Add Collection using POST request for http://localhost:8080/geoportal/stac/collections
-1. Collection Specification https://github.com/radiantearth/stac-spec/blob/master/collection-spec/collection-spec.md
-1. Sample collection https://github.com/radiantearth/stac-spec/blob/master/examples/collection-only/collection.json
-    
-* If you want the thumbnail of the STAC item to show in the Geoportal search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
-* Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descriptions of your STAC.
+* [Configure Geoportal Server for STAC](#)
+* [The STAC API](#)
 
 ## Configure Geoportal Server for STAC
 
-### Configuration Options in app-context.xml 
+### Configuration Options in app-context.xml
 
 The following are parameters available in `app-context.xml` that affect the behavior and capabilities for STAC in Geoportal Server. Below the list for 3.0.1:
 
+When supporting STAC, set the app-config.xml property `supportsCollections` to true. 
+
+#### geoportalContext
+
+In `geoportalContext` the following settings are important when configuring Geoportal Server for STAC:
+```
+  <beans:bean id="geoportalContext" class="com.esri.geoportal.context.GeoportalContext">
+    ...
+    <beans:property name="supportsCollections" value="true" />
+    <beans:property name="geometryService" value="${gpt_geometryService:}" />
+    ...
+  </beans:bean>
+```
+Parameter Name | Description
+-------------- | ------------
+supportsCollections| Determines whether Geoportal Server is configured to allow assigning metadata content (or STAC items in this case) to collections. true or false. For STAC this must be set to true.
+geometryService| This property is the URL to an ArcGIS GIS Server Geometry Service `https://www.example.com/arcgis/rest/services/Utilities/Geometry/GeometryServer`. If this property is set, Geoportal Server's STAC supports projecting STAC geometries between coordinate reference systems (CRS) as well as validate if an STAC Item geometry intersects the STAC Collection geometry (see below).
+
+#### elasticContext
+
+When using Geoportal Server to serve STAC, we use a second index in the search engine to store/access information about the STAC Collection objects. The name of this index is set in `elasticContext` bean in app-context.xml. The two indexes configured here should not have the same name. Upon starting Tomcat, Geoportal Server will check connection to and existence of the two indexes. If either of the indexes is not found, Geoportal Server will attempt to create them. Both indexes use the same mappings file (see /geoportal/WEB-INF/classes/config/elastic-mappings-7.json).
+
+```
+  <beans:bean id="elasticContext" class="com.esri.geoportal.lib.elastic.ElasticContextHttp">
+    ...
+    <beans:property name="indexName" value="${gpt_indexName:metadata}" />
+    <beans:property name="collectionIndexName" value="${gpt_collectionIndexName:collections}" />
+    ...
+```
+
+Parameter Name | Description
+-------------- | ------------
+indexName| Name of the index used to store STAC Item objects.
+collectionIndexName| Name of the index used to store STAC Collection objects.
+
+
+
+#### stacContext
+
+In `stacContext` the following settings are important when configuring Geoportal Server for STAC:
 ```
   <beans:bean id="stacContext" class="com.esri.geoportal.service.stac.StacContext">
     <beans:property name="statusFld" value="${gpt_statusFld:status}"/>    
@@ -110,7 +137,11 @@ Example:
 Note that it is possible to drive the STAC settings using environment variables. In order for a value for a configuration setting to be taken from an environment variable, change the `beans:property` value from `the_value` to `${environment_variable_name:the_value}`. The ${a:b} notation signals the Spring framework to look for the environment variable environment_variable. If it exists (for the account the Tomcat server runs in) then its value will be used, otherwise the value after the colon will be used.
 
 
-## Security in STAC Service
+## The STAC API
+
+Access the URL at http://servername:8080/geoportal/stac, it will show the STAC API landing page. From here, you can access the collections end point, and dive further into a collection and its items. The implemented STAC API is accessible via the API tab in the Geoportal application.
+
+### Security in STAC Service
 The STAC Transaction service is secured similar to the Geoportal application itself:
 http://servername:8080/geoportal/stac/collections/** are secured by Spring oAuth. 
 For simple Authentication, generate token and then append token to request.
@@ -127,4 +158,16 @@ grant_type:password\
 2. Append token
 POST http://localhost:8080/geoportal/stac/collections/{collectionID}/items?access_token=token_generated_above
 ```
+
+
+## Populating the index for STAC use
+
+STAC items are GeoJSON Feature documents and can be directly published to Geoportal Server. 
+
+1. Add Collection using POST request for http://localhost:8080/geoportal/stac/collections
+1. Collection Specification https://github.com/radiantearth/stac-spec/blob/master/collection-spec/collection-spec.md
+1. Sample collection https://github.com/radiantearth/stac-spec/blob/master/examples/collection-only/collection.json
+    
+* If you want the thumbnail of the STAC item to show in the Geoportal search page, include a field `thumbnail_s` in the JSON with a value pointing to the image: `"thumbnail_s": "https://www.example.com/image.jpg"`.
+* Update /WEB-INF/classes/service/config STAC files to map fields from your JSON to output fields. This allows including namespaces or renaming of fields in the JSON to what you'd like them called in the STAC result. This also allows you to include more elaborate descriptions of your STAC.
 
