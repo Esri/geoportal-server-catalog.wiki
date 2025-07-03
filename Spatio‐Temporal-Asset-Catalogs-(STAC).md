@@ -185,7 +185,7 @@ The main organizational element of STAC is the "collection". While STAC does not
 
 This means that before submitting STAC Items, you will need to create the STAC Collection to Geoportal Server. You have two options for this:
 * Use the [STAC API](#the-stac-api).
-* Interactively add a collection using the Collections page (new in Geoportal Server 3.0.1).
+* Interactively add a collection using [the Collections panel](/STAC-Collections-Panel) (new in Geoportal Server 3.0.1).
 
 ### STAC Items
 
