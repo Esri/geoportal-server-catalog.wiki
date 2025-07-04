@@ -1,7 +1,8 @@
 ## Amazon Opensearch Serverless
 
 This page describes how to configure Amazon Opensearch Serverless for Geoportal. Below steps will outline the procedure for configuring Amazon API Gateway, Amazon Lambda and Amazon Opensearch Serverless for Geoportal Catalog UI.
-![](assets/20250128_125616_image.png)
+
+![image](https://github.com/user-attachments/assets/b34352f1-a832-496a-873f-fb63f05d252e)
 
 # Create and deploy the Lambda function
 
