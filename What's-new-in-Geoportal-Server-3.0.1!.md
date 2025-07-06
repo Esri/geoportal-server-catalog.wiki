@@ -33,7 +33,7 @@ In addition to ArcGIS API for JavaScript 3.x, ArcGIS Web AppBuilder was also ret
 <li>WMTSLayer</li>
 </ul>
 </td>
-<td valign="top"><img src="https://github.com/user-attachments/assets/01dd97d2-395c-40b8-8975-2da457ebf844" alt="drawing" width="400"/></td>
+<td valign="top"><img src="https://github.com/user-attachments/assets/01dd97d2-395c-40b8-8975-2da457ebf844" alt="Map Viewer tab" width="400"/></td>
 </tr>
 </table>
 
@@ -52,6 +52,14 @@ We continue to work on our implementation of the STAC API and are seeing great p
 
 ### Collections tab
 
+With the increased use of Geoportal Server as a STAC server, it became clear that posting JSON to the STAC API to create/update/delete collections was not sufficient. We therefor added a new `Collections` tab!
+
+<table>
+<tr>
+<td valign="top">The new tab allows for managing STAC collections, including a geometry of the collection. When configured this geometry is used to verify if STAC Items intersect the Collection</td>
+<td valign="top"><img src="https://github.com/user-attachments/assets/7b1310df-7aa2-4e75-99c9-8f906abbbb7f" alt="Collections tab" width="400"/></td>
+</tr>
+</table>
 
 ### More OpenSearch support
 
