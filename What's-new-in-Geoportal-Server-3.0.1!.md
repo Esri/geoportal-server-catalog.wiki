@@ -37,9 +37,21 @@ In addition to ArcGIS API for JavaScript 3.x, ArcGIS Web AppBuilder was also ret
 </tr>
 </table>
 
+
 ### STAC API updates
 
+We continue to work on our implementation of the STAC API and are seeing great potential and adoption of this specification. Geoportal 3.0.1 adds:
+* Manage STAC Collections and Items
+* Configurable Validation Rules
+  * Unique property value
+  * Intersect collection geometry
+  * Property value must match regular expression
+  * Property is mandatory
+* Configurable mapping from STAC properties to search index fields
+* Reproject STAC Item geometries - this capability uses an ArcGIS Server Geometry Service to perform various operations (project, intersect).
+
 ### Collections tab
+
 
 ### More OpenSearch support
 
