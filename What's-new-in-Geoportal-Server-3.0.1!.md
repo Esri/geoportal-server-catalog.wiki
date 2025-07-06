@@ -61,12 +61,24 @@ With the increased use of Geoportal Server as a STAC server, it became clear tha
 </tr>
 </table>
 
+
 ### More OpenSearch support
+
+As we do more deployments of Geoportal Server in the cloud, we have expanded our support for AWS OpenSearch Serverless. Now you can configure both the Managed Cluster and Serverless offerings for highly scalable indexes. See https://github.com/Esri/geoportal-server-catalog/wiki/Amazon-Opensearch-Serverless for more details.
 
 ### Show/Hide tabs
 
+Small but useful enhancement is the ability to hide tabs through configuration. Not always do you need the `About` tab or when using Geoportal Server to serve STAC, the `Admin` tab to create/upload XML-based metadata is not used. In `/app/context/app-config.js` you can select which tabs to show in the setting `showTabs`.
+
+
 ### Enhanced security
+
+Securing Geoportal Server has been enhanced via another new setting in `app-config.js`. When setting `secureCatalogApp: true` anonymous access to the Geoportal Server web application is no longer allowed. Any user will need to sign in.
+
+In the configuration files, passwords for users (when using simple authentication) can be hashed. LDAP and search index passwords can be encrypted.
+
 
 ### Updated configuration
 
+The configuration of Geoportal Server has various updates/enhancements supporting the new capabilities. See https://github.com/Esri/geoportal-server-catalog/wiki/Installing-Geoportal-Server-3.0.1#configure-geoportal-server for more details.
 
