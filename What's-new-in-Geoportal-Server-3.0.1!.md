@@ -17,8 +17,23 @@ In addition to ArcGIS API for JavaScript 3.x, ArcGIS Web AppBuilder was also ret
 
 <table>
 <tr>
-<td valign="top">The new viewer has the search widget included (also ported to 4.x)</td>
-<td><img src="https://github.com/user-attachments/assets/01dd97d2-395c-40b8-8975-2da457ebf844" alt="drawing" width="400"/></td>
+<td valign="top">The new viewer has the search widget included (also ported to 4.x). The viewer supports the following layer types:
+<ul>
+<li>FeatureLayer</li>
+<li>GroupLayer</li>
+<li>ImageryLayer</li>
+<li>ImageryTileLayer</li>
+<li>KMLLayer</li>
+<li>MapImageLayer</li>
+<li>OGCFeatureLayer</li>
+<li>TileLayer</li>
+<li> VectorTileLayer</li>
+<li>WFSLayer</li>
+<li>WMSLayer</li>
+<li>WMTSLayer</li>
+</ul>
+</td>
+<td valign="top"><img src="https://github.com/user-attachments/assets/01dd97d2-395c-40b8-8975-2da457ebf844" alt="drawing" width="400"/></td>
 </tr>
 </table>
 
