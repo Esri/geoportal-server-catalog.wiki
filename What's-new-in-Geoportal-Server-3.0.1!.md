@@ -1,1 +1,37 @@
-breaking changes!
+We are excited to bring you Geoportal Server 3.0.1! Here you will find the major updates and enhancements in this release.
+
+**Note!** Geoportal Server 3.0.1 has breaking changes when compared to 2.x. This is why we increased the major release number.
+
+## Highlights
+
+### ArcGIS API for JavaScript 4.x!
+
+The biggest update for Geoportal Server is the move to version 4.x of the ArcGIS API for JavaScript. With 3.x reaching end of life as of July, 2024, it was high time for us to update to 4.x. The search map, preview, and item footprint, and map viewer all now use 4.x. There is one big hold out using 3.x: the metadata editor. To continue supporting custom metadata editors, we decided to keep using the 3.x version there until metadata editing and customization is available in 4.x.
+
+You will find the ArcGIS API for JavaScript version in `/webapp/lib/init.js`.
+
+
+### Built-in Map Viewer
+
+In addition to ArcGIS API for JavaScript 3.x, ArcGIS Web AppBuilder was also retired as of July 2024. It has served us well for almost 10 years. We decided not to use ArcGIS Experience Builder, but instead include a built-in viewer based on ArcGIS API for JavaScript 4. 
+
+<table>
+<tr>
+<td valign="top">The new viewer has the search widget included (also ported to 4.x)</td>
+<td><img src="https://github.com/user-attachments/assets/01dd97d2-395c-40b8-8975-2da457ebf844" alt="drawing" width="400"/></td>
+</tr>
+</table>
+
+### STAC API updates
+
+### Collections tab
+
+### More OpenSearch support
+
+### Show/Hide tabs
+
+### Enhanced security
+
+### Updated configuration
+
+
