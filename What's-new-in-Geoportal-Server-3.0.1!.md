@@ -75,7 +75,7 @@ Small but useful enhancement is the ability to hide tabs through configuration. 
 
 Securing Geoportal Server has been enhanced via another new setting in `app-config.js`. When setting `secureCatalogApp: true` anonymous access to the Geoportal Server web application is no longer allowed. Any user will need to sign in.
 
-In the configuration files, passwords for users (when using simple authentication) can be hashed. LDAP and search index passwords can be encrypted.
+In the configuration files, passwords for users (when using simple authentication) can be hashed. [LDAP and search index passwords can be encrypted](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Encrypted-Password).
 
 
 ### Updated configuration
