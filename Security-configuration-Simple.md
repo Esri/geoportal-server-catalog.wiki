@@ -28,8 +28,7 @@ Parameter Name | Description
 -------------- | ------------
 security:user  |contains user entries for Geoportal, you will need one entry for each user
 @name | User name
-@password | Password for the user, Plain text password or bcrypt hashed password can be used. To use plain-text password,should be prefixed with {noop}. To use bcrypt hashed password, generate hash using online tool like https://bcrypt-generator.com/. {bcrypt}<hashed_password>
-
+@password | Password for the user, Plain text password or bcrypt hashed password can be used. To use plain-text password, password="{noop}<plain-textpass>". To use bcrypt hashed password, generate hash using online tool like https://bcrypt-generator.com/. password="{bcrypt}<hashed_password>"
 @authorities | A comma separated list of roles the user belongs to, ROLE_ADMIN is for Geoportal administrator, ROLE_PUBLISHER is for publisher who can publish metadata,  ROLE_USER is for regular users.
 
 
