@@ -92,7 +92,7 @@ Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/
 
 Elastic 8.x supports https by default. To use non secure (http), follow below configuration
 
-1. Disable SSL : https://github.com/Esri/geoportal-server-catalog/wiki/Elasticsearch-configuration#disable-ssl-in--elasticsearch
+1. Disable SSL : https://github.com/Esri/geoportal-server-catalog/wiki/Index-configuration#disable-ssl-in-elasticsearch
 2. Open app-context.xml
 
 ```
