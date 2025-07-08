@@ -1,13 +1,13 @@
 # Esri Geoportal Server Catalog | Wiki Documentation
 
-Esri Geoportal Server v2 is a free and open-source metadata catalog and search application based on Elasticsearch. It complements ArcGIS for organizations managing, serving, and harvesting metadata. Learn more on [Esri.com](https://www.esri.com/en-us/arcgis/products/geoportal-server/overview)
+Esri Geoportal Server is a free and open-source metadata catalog and search application based on Elasticsearch or OpenSearch. It complements ArcGIS for organizations managing, serving, and harvesting metadata.
 
 Learn how to install, configure, customize, and use **Esri Geoportal Server Catalog**, while its sibling **[Esri Geoportal Server Harvester](https://github.com/Esri/geoportal-server-harvester/wiki)** is managed in a separate repository.
 
 -----
 
 ## Using Esri Geoportal Server
-Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal2)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
+Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal3)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
 
 ### User Guide
 Learn how to [search and find records in Esri Geoportal Server](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
@@ -15,7 +15,7 @@ Learn how to [search and find records in Esri Geoportal Server](https://github.c
 -----
 
 ## Deploy Esri Geoportal Server
-Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **Harvester**. Separate modules are helpful when users need catalog capabilities without metadata harvesting capabilities.
+Esri Geoportal Server consists of two separate modules -- **Catalog** and **Harvester**. Separate modules are helpful when users need catalog capabilities without metadata harvesting capabilities.
 
 [![apache licensed](https://img.shields.io/badge/license-Apache%202.0-orange.svg?style=flat-square)](https://raw.githubusercontent.com/Esri/geoportal-server-catalog/master/LICENSE.txt)
 
@@ -28,8 +28,6 @@ Esri Geoportal Server v2 consists of two separate modules -- **Catalog** and **H
 ### Installation and Upgrade
 Learn how to:
 - [Install Geoportal Server Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
-- [Migrate from Geoportal Server 1.x to 2.x](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-from-Geportal-Server-1.x-to-2.x)
-- [Upgrade to Geoportal Server 2.0.1](https://github.com/Esri/geoportal-server-catalog/wiki/Upgrade-to-Geoportal-Server-2.0.1)
 - [Setup for high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
 ### Configure and Customize
@@ -64,6 +62,7 @@ Learn how to:
 ### Releases and Downloads
 [Click here](https://github.com/Esri/geoportal-server-catalog/releases) for release details.
 
+- 3.0.1 - July 8, 2025
 - 2.7.2 - October 4, 2024
 - 2.7.1 - December 21, 2023
 - 2.7.0 - June 16, 2023
