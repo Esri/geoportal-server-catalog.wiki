@@ -68,7 +68,7 @@ Add below permission
 "Resource": "*"
 }
 
-# Create ALB and set above lambda function as target
+# Create ALB and lambda function as target
 https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html
 https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html
 
