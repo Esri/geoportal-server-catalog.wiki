@@ -1,6 +1,17 @@
 ## Configure Elastic Search 8.x
 
-This page describes how to configure Elastic Search for Geoportal.
+This page describes how to configure Elasticsearch for Geoportal.
+
+### Configure unsecured (http) Elasticsearch instance
+
+Elasticsearch 8.x supports https by default. To use an unsecured instance over http, follow below configuration
+
+1. Disable SSL: https://github.com/Esri/geoportal-server-catalog/wiki/Index-configuration#disable-ssl-in-elasticsearch
+2. Open app-context.xml
+
+```
+   <beans:property name="useHttps" value="false" /> 
+```
 
 ### Configure Geoportal to use secured elastic search
 
@@ -87,14 +98,3 @@ Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/
 
 ### Configure Geoportal to use Amazon Opensearch Serverless
 [[Amazon-Opensearch-Serverless]]
-
-### Support non secure (http) Elastic instance
-
-Elastic 8.x supports https by default. To use non secure (http), follow below configuration
-
-1. Disable SSL : https://github.com/Esri/geoportal-server-catalog/wiki/Index-configuration#disable-ssl-in-elasticsearch
-2. Open app-context.xml
-
-```
-   <beans:property name="useHttps" value="false" /> 
-```
