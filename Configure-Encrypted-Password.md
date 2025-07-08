@@ -48,6 +48,7 @@ In the above snippet the values of `gpt_base64Key` and `gpt_base64Iv` are set as
 When authenticating users with LDAP, you will store the encrypted password in `authentication-ldap.xml`.
 
 * Add an environment variable `ldap_manager_password` and set the encrypted password.
+
    OR
 * Open authentication-ldap.xml
 * If you set `ldap_manager_password` as an environment variable, you do not need to include the value in the configuration file. Otherwise, replace ${ldap_manager_password} with encrypted password
