@@ -68,80 +68,10 @@ Add below permission
 "Resource": "*"
 }
 
-# Create the API in API Gateway
+# Create ALB and set target as above lambda function
+https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html
+https://docs.aws.amazon.com/elasticloadbalancing/latest/application/lambda-functions.html
 
-To create your API using the API Gateway console
+Note down the ALB URL and configure this in app-context.xml
+<beans:property name=*"awsALBEndpoint"* value=*" "* /> 
 
-1. Navigate to the API Gateway console at [https://console.aws.amazon.com/apigateway/home](https://console.aws.amazon.com/apigateway/home).
-   On the left navigation pane, choose APIs.
-2. Locate REST API (not private) and choose Build.
-3. On the following page, locate the Create new API section and make sure New API is selected.
-4. Configure the following fields:
-   * API name: opensearch-api
-   * Description: Public API for searching an Amazon OpenSearch Service domain
-   * Endpoint Type: Regional
-5. Choose Create API.
-6. Choose Actions and Create Method.
-7. Select POST in the dropdown and click the checkmark to confirm.
-8. Configure the following settings, then choose Save:
-
-|  Setting                       |  Value              |
-| -------------------------------- | --------------------- |
-|  Integration type              |  Lambda function    |
-|  Use Lambda proxy integration  |  Yes                |
-|  Lambda region                 |  *AWS region*       |
-|  Lambda function               |  opensearch-lambda  |
-|  Use default timeout           |  Yes                |
-
-9. Configure the method request
-   Choose Method Request and configure the following settings:
-
-|  Setting            |  Value  |
-| --------------------- | --------- |
-|  Authorization      |  NONE   |
-|  Request Validator  |  None   |
-|  API Key Required   |  false  |
-
-Under URL Query String Parameters, choose Add query string and configure the following two parameters:
-
-|  Setting   |  Value      |
-| ------------ | ------------- |
-|  Name      |  from size  |
-|  Required  |  Yes        |
-
-[**Enable CORS**](https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors-console.html) on
-the POST resource. Under **Advanced** , set **Access-Control-Allow-Credentials** to 'true'.
-
-# Deploy the API and configure a stage
-
-The API Gateway console lets you deploy an API by creating a deployment and associating it with a new or existing stage.
-
-1. Choose **Actions** and **Deploy API** .
-2. For **Deployment stage** choose **New Stage** and name the stage opensearch-api-test.
-3. Choose **Deploy.**
-4. Configure the following settings in the stage editor, then choose **Save Changes** :
-
-|  **Setting**       |  **Value**  |
-| --------------------- | -------------- |
-|  Enable throttling  |  Yes         |
-|  Rate               |  1000        |
-|  Burst              |  500         |
-
-![](assets/20250128_131503_image.png)
-Note down the invoke URL and configure this in app-context.xml
-
-<beans:property name=*"awsAPIGatewayEndpoint"* value=*" "* /> <!-- API gateway endpoint -->
-
-# Configure app-context.xml
-```
-   <beans:property name="engineType" value="opensearch"/> <!-- null | opensearch | elasticsearch -->		
-	<beans:property name="awsOpenSearchType" value="serverless "/> <!-- null for all other types of Opensearch | serverless | managed -->
-	<!--If awsOpenSearchType = serverless, uncomment and configure awsOpenSearchRegion ( null | valid AWS region),
-		awsOpenSearchAccessKeyId, awsOpenSearchSecretAccessKey and awsAPIGatewayEndpoint (API gateway endpoint) 
-		https://github.com/Esri/geoportal-server-catalog/tree/master/geoportal/doc/aws-serverless -->
-	
-	<beans:property name="awsOpenSearchRegion" value="${gpt_awsRegion}"/> 
-	<beans:property name="awsOpenSearchAccessKeyId" value="${gpt_awsAccessKeyID}"/>
-	<beans:property name="awsOpenSearchSecretAccessKey" value="${gpt_awsSecretAccessKey}"/>
-	<beans:property name="awsAPIGatewayEndpoint" value=""/>  	
-```
