@@ -5,10 +5,6 @@ This page contains information about configuring and using Geoportal Server for 
 
 ### Configure Geoportal Server for INSPIRE
 
-* If you are installing a new instance of Geoportal Server, you should get Geoportal Server Catalog 2.6.4 and Geoportal Server Harvester 2.6.4 for INSPIRE. For installation instructions, please see [[Installation]] for Geoportal Server catalog, and [here](https://github.com/Esri/geoportal-server-harvester/wiki/Installation-guide) for Geoportal Server Harvester. 
-
-* If you are migrating from Geoportal Server 1.x to 2.x, please see [[Upgrade-from-Geportal-Server-1.x-to-2.x]].
-
 * To configure INSPIRE discovery service in Geoportal Server, please see [[Other-Configurations-For-Geoportal]].
 
 * To localize Geoportal Server for a particular language, please see [[Localization]].
