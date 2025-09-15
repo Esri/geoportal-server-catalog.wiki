@@ -9,9 +9,13 @@ See: https://github.com/Esri/geoportal-server-catalog/issues/638
 
 ### Read basemap from config in new map panel
 
+The new map panel introduced in 3.0.1 now reads the basemap to use from the app-config.js configuration file.
+
 See: https://github.com/Esri/geoportal-server-catalog/issues/643
 
 ### retire shopping cart
+
+With no known use of the built-in shopping cart capability, we have decided to remove this capability.
 
 See: https://github.com/Esri/geoportal-server-catalog/issues/644
 
