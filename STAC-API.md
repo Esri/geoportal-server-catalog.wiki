@@ -14,6 +14,8 @@ Supporting the STAC API was decided as:
 
 the API supports searching for items via the /stac/search endpoint. This endpoint supports both HTTP GET and POST operations.
 
+**Coming Soon: [Search STAC using the Filter extension](https://github.com/Esri/geoportal-server-catalog/wiki/Search-STAC-using-the-Filter-extension)**
+
 ### Example requests
 
 ```
