@@ -64,4 +64,48 @@ When Geoportal Server outputs STAC responses, it uses a series of template files
 This indicates that the STAC item has properties like `eo:sun_azimuth` that in this example is mapped to `$._source.properties._SunAzimuth_l`.
 
 ## Reference STAC Extensions
-## Publish Items and Test 
+
+In the configuration files, update the reference to the extensions to match the content in your STAC. For example:
+
+```
+  "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/pointcloud/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/video/v1.0.0/schema.json"
+  ],
+```
+
+## Publish Items and Test
+
+Follow the Filter Extension page for CQL2 syntax and construct your tests. 
+
+An example:
+```
+curl --location 'http://localhost:8081/geoportal/stac/search' \
+--header 'Content-Type: application/json' \
+--header 'Cookie: JSESSIONID=FD6AD94AAD86E5671CCB72B571E27920' \
+--data '{
+    "filter": {
+        "op": "and",
+        "args": [
+            {
+                "op": "=",
+                "args": [
+                    { "property": "OrientedImageryType"},
+                    { "literal": "Horizontal"}
+                ]
+            },
+            {
+                "op": "<",
+                "args": [
+                    { "property": "CameraHeading"},
+                    { "literal": 179}
+                ]
+            }
+        ]
+    }
+}'
+```
+
+
+
