@@ -52,8 +52,7 @@ When Geoportal Server outputs STAC responses, it uses a series of template files
     "eo:sun_azimuth": "$._source.properties._SunAzimuth_l",
     "eo:sun_elevation": "$._source.properties._SunZenith_l",
     "eo:cloud_cover": "$._source.properties._CloudCover_l",
-    .
-    .
+
     "CameraRoll": "$._source.properties.CameraRoll_d",
     "Name": "$._source.properties.Name",
     "CameraPitch": "$._source.properties.CameraPitch_d",
