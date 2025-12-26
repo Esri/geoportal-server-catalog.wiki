@@ -83,7 +83,6 @@ An example:
 ```
 curl --location 'http://localhost:8081/geoportal/stac/search' \
 --header 'Content-Type: application/json' \
---header 'Cookie: JSESSIONID=FD6AD94AAD86E5671CCB72B571E27920' \
 --data '{
     "filter": {
         "op": "and",
