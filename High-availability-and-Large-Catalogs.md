@@ -2,7 +2,7 @@
 
 Geoportal Server is a plain Java web application running in tomcat. Below is a typical conceptual architecture for a high-available/scalable configuration:
 
-<img width="722" height="741" alt="image" src="https://github.com/user-attachments/assets/13456f08-3cdb-4997-8c13-3bf0b557d296" />
+<img width="361" alt="image" src="https://github.com/user-attachments/assets/13456f08-3cdb-4997-8c13-3bf0b557d296" />
 
 There are many articles describing how to setup high-availability for tomcat. Some examples:
 * [Openlogic](https://www.openlogic.com/blog/apache-tomcat-clustering)
