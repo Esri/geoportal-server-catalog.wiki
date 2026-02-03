@@ -1,5 +1,3 @@
-# DRAFT
-
 # Install Prerequisites
 
 - Install Java
