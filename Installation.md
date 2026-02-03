@@ -1,5 +1,5 @@
 ## Installation Information 
-* [[Installing-Geoportal-Server-3.0.1]] 
+* [[Installing-Geoportal-Server-3.0.1-]] 
 * [[Installing-Geoportal-Server-2.7.2]]
 * [[Installing-Geoportal-Server-2.7.1]] 
 * [[Installing-Geoportal-Server-2.7.0 patch 1]]
