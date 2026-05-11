@@ -1,8 +1,4 @@
-## Configure Elastic Search 8.x
-
-This page describes how to configure Elasticsearch for Geoportal.
-
-### Configure unsecured (http) Elasticsearch instance
+## Configure unsecured (http) Elasticsearch instance
 
 Elasticsearch 8.x supports https by default. To use an unsecured instance over http, follow below configuration
 
@@ -57,7 +53,7 @@ curl --location --request PUT 'https://opensearch_fqdn/_cluster/settings' \
 }'
 ```
 
-### Configure Geoportal to use AWS opensearch
+## Configure Geoportal to use AWS opensearch
 
 Open app-context.xml and configure port, credentials and opensearch_fqdn
 
@@ -76,8 +72,12 @@ Open app-context.xml and configure port, credentials and opensearch_fqdn
   </beans:property>
 ```
 
-### Use Encrypted password for Elastic/Opensearch
-Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/master/geoportal/doc/encrypt_password. This utility can be used to generate encrypted password using AES 256 symmetric encryption algorithm.
+## Configure Geoportal to use Amazon Opensearch Serverless
+[[Amazon-Opensearch-Serverless]]
+
+
+## Use encrypted password for the search engine
+The search engine may be secured using its own credentials. Follow the engine's documentation for configuration of this access control. To avoid storing a clear-text secret in the configuration file, you can encrypt this password using a utility provided here. Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/master/geoportal/doc/encrypt_password. Used this to generate an encrypted password using AES 256 symmetric encryption algorithm and include that in the configuration.
 
 1. Unzip EncryptPassword.zip in C or D drive.
 2. Open command prompt
@@ -96,5 +96,3 @@ Download the utility from https://github.com/Esri/geoportal-server-catalog/tree/
 		<beans:property name="base64Key" value="${gpt_base64Key}" />
 		<beans:property name="base64Iv" value="${gpt_base64Iv}" />
 
-### Configure Geoportal to use Amazon Opensearch Serverless
-[[Amazon-Opensearch-Serverless]]
