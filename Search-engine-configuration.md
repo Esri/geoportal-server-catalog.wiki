@@ -1,6 +1,6 @@
-## Configure unsecured (http) Elasticsearch instance
+## Configure unsecured (http) search engine instance
 
-Elasticsearch 8.x supports https by default. To use an unsecured instance over http, follow below configuration
+In production, plan to use a secure connection to your search engine. for development (localhost), connecting over http may be ok. To use an unsecured instance over http, follow the documentation of your search engine and then in Geoportal Server configuration do the following:
 
 1. Disable SSL: https://github.com/Esri/geoportal-server-catalog/wiki/Index-configuration#disable-ssl-in-elasticsearch
 2. Open app-context.xml
@@ -9,7 +9,7 @@ Elasticsearch 8.x supports https by default. To use an unsecured instance over h
    <beans:property name="useHttps" value="false" /> 
 ```
 
-### Configure Geoportal to use secured elastic search
+### Configure Geoportal to use a secured search engine
 
 Open app-context.xml and enter username and password
 
@@ -18,6 +18,8 @@ Open app-context.xml and enter username and password
   <beans:property name="username" value="" />
   <beans:property name="password" value="" /> 
 ```
+
+The account information can be stored in environment variables using the `${key}` approach. The password should be encrypted (see below).
 
 Change localhost to fully qualified domain name if required
 
@@ -53,7 +55,7 @@ curl --location --request PUT 'https://opensearch_fqdn/_cluster/settings' \
 }'
 ```
 
-## Configure Geoportal to use AWS opensearch
+## Configure Geoportal to use AWS OpenSearch
 
 Open app-context.xml and configure port, credentials and opensearch_fqdn
 
