@@ -22,7 +22,7 @@ Please note that if both passwords are to be encrypted, they should be generated
 ```
    EncryptPassword.bat <elastic_pass>  
      OR
-   EncryptPassword.bat <elastic_pass> <LDAP serevr pass>
+   EncryptPassword.bat <elastic_pass> <LDAP server pass>
 ```
 
 Note down Base64 Key, Base64 IV and Encrypted password

@@ -7,8 +7,6 @@ Previously Spring schemas were available on both http and https URL. Now, someti
 
 Please update above schema URLs as applicable in below configuration XMLs.
 - app-oauth.xml
-- app-security.xml
-- authentication-arcgis.xml
 - authentication-ldap.xml
 - authentication-simple.xml
 

@@ -2,7 +2,7 @@
 
 Simple authentication is the default setting used by Geoportal.
 
-### 1. Uncomment the following line in app-security.xml to use file authentication-simple.xml for authentication
+### 1. Uncomment the following line in app-context.xml to use file authentication-simple.xml for authentication
 ```
   <!-- <beans:import resource="authentication-simple.xml"/> -->
 ```

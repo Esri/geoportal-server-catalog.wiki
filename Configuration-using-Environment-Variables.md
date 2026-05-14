@@ -19,12 +19,11 @@ Environment variables:
 | gpt_indexName | metadata | app_context.xml | common | the name of the index Geoportal Server uses to store the metadata documents |
 | gpt_collectionIndexName | collections | app_context.xml | common | the name of the index Geoportal Server uses to store collection-level metadata (used specifically in STAC configurations |
 | gpt_mappingsFile |config/elastic-mappings.json | app_context.xml | rare | contains field mappings used in the index |
-| harvester_node |   | app_context.xml | rare | not used currently |
-| gpt_authentication | authentication-simple.xml | app-security.xml | common | indicates which type of authentication to use |
-| arcgis_appid | 12345abcde | authentication-arcgis.xml | common | if using ArcGIS Enterprise authentication, this is the appid of the Geoportal Server registration in that ArcGIS Enterprise portal |
-| arcgis_authorizeUrl | https://www.arcgis.com/sharing/rest/oauth2/authorize | authentication-arcgis.xml | common | used when using ArcGIS Enterprise authentication. Update with the corresponding URL to your ArcGIS Enterprise |
-| arcgis_createAccountUrl | https://www.arcgis.com/home/createaccount.html | authentication-arcgis.xml | common | used when using ArcGIS Enterprise authentication. Update with the corresponding URL to your ArcGIS Enterprise |
-| arcgis_showMyProfileLink | true | authentication-arcgis.xml | common | used when using ArcGIS Enterprise authentication. Shows/hides a link to let the user go to their profile page in ArcGIS Enterprise portal |
+| gpt_authentication | authentication-simple.xml | app-context.xml | common | indicates which type of authentication to use |
+| arcgis_appid | 12345abcde | app-context.xml | common | if using ArcGIS Enterprise authentication, this is the appid of the Geoportal Server registration in that ArcGIS Enterprise portal |
+| arcgis_authorizeUrl | https://www.arcgis.com/sharing/rest/oauth2/authorize | app-context.xml | common | used when using ArcGIS Enterprise authentication. Update with the corresponding URL to your ArcGIS Enterprise |
+| arcgis_createAccountUrl | https://www.arcgis.com/home/createaccount.html | app-context.xml | common | used when using ArcGIS Enterprise authentication. Update with the corresponding URL to your ArcGIS Enterprise |
+| arcgis_showMyProfileLink | true | app-context.xml | common | used when using ArcGIS Enterprise authentication. Shows/hides a link to let the user go to their profile page in ArcGIS Enterprise portal |
 | ldap_url | ldap://gptsrv12r2:10389   | authentication-ldap.xml | rare | used when configuring LDAP authentication. This is the URL to the LDAP API |
 | ldap_manager_dn | uid=admin, ou=system | authentication-ldap.xml | rare | used when configuring LDAP authentication. This is the distinguished name (dn) of the LDAP administrator account Geoportal Server needs to connect to LDAP |
 | ldap_manager_password | secret | authentication-ldap.xml | rare | used when configuring LDAP authentication. This is the password of the LDAP administrator account Geoportal Server needs to connect to LDAP |
