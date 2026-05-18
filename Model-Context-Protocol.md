@@ -40,6 +40,8 @@ Below are some examples in Python of interacting with the MCP API:
 - Get collections
 - Search for items
 
+These examples use the sandbox Geoportal Server at http://gpt.geocloud.com/geoportal. This is a small STAC catalog.
+
 ### Initialize request
 
 The initialize request is typically the first handshake call between the client (an AI app/agent) and the MCP server. Specifically, it lets the client:
@@ -120,6 +122,8 @@ print(response.text)
 ```
 
 ### Get a collection
+
+One of the tools provided is to get a STAC collection. The client passes the `collectionId`
 
 ```
 import requests
