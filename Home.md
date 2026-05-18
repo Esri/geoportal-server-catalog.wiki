@@ -27,7 +27,7 @@ Esri Geoportal Server consists of two separate modules -- **Catalog** and **Harv
   
 ### Installation and Upgrade
 Learn how to:
-- [Install Geoportal Server Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/Installation)
+- [Install Geoportal Server Catalog](https://github.com/Esri/geoportal-server-catalog/wiki/Installing-Geoportal-Server)
 - [Setup for high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
 ### Configure and Customize
