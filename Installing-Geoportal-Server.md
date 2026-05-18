@@ -3,18 +3,18 @@
 - Install Java
   - Geoportal was tested with JDK 17. There are several providers of JDK, including but not limited to [AdoptOpenJDK](https://adoptium.net/temurin/releases/?os=any&arch=any&version=17).
   
-- Install Elasticsearch (8.x) or OpenSearch 2.14 or higher. We have also been running on [Elastic on Microsoft Azure](https://www.elastic.co/virtual-events/getting-started-elastic-microsoft-azure) and [AWS OpenSearch](https://www.elastic.co/virtual-events/getting-started-elastic-microsoft-azure) (Managed and Serverless)
+- Install Elasticsearch (8.x) or OpenSearch 3.6 or higher. We have also been running on [Elastic on Microsoft Azure](https://www.elastic.co/virtual-events/getting-started-elastic-microsoft-azure) and [AWS OpenSearch](https://www.elastic.co/virtual-events/getting-started-elastic-microsoft-azure) (Managed and Serverless)
   - Elasticsearch:
     - Download link: https://www.elastic.co/downloads/elasticsearch
     - Geoportal was tested with Elasticsearch version 8.8.2
   - OpenSearch:
     - Download link: https://opensearch.org/docs/latest/getting-started/quickstart/
-    - Geoportal was tested with OpenSearch version 2.14
+    - Geoportal was tested with OpenSearch version 3.6.0
   
 - Install Tomcat 9.x
   - Download link: https://tomcat.apache.org/download-90.cgi
   - Installation guide: https://tomcat.apache.org/tomcat-9.0-doc/setup.html
-  - Geoportal was tested with Tomcat 9.0.71.
+  - Geoportal was tested with various Tomcat 9.x versions. Do not deploy with Tomcat 10.x as there are [breaking changes](https://tomcat.apache.org/migration-10.html) in the Java environment.
 
 Even though we have built and tested Geoportal Server with the system environment above, it should work with many other similar environments as well. Please note that Internet Explorer 11 is no longer supported, please use newer versions or a different browser.
 
