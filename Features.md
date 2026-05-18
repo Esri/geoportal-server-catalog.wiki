@@ -54,5 +54,6 @@ Following is a list of features for the Geoportal Server Catalog, for feature of
 **5. API:**
   * A REST API for managing the content of the catalog
   * Support for STAC API
+  * Support for MCP on STAC API
   * Support for CSW 3.0.0 with OpenSearch  
   * Support for CSW 2.0.2
