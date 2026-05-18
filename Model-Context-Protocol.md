@@ -35,7 +35,22 @@ The Geoportal Server STAC MAP endpoint is accessible at /geoportal/mcp and follo
 
 ## Examples
 
-### Initialize Request
+Below are some examples in Python of interacting with the MCP API:
+- Initialize request
+- Get collections
+- Search for items
+
+### Initialize request
+
+The initialize request is typically the first handshake call between the client (an AI app/agent) and the MCP server. Specifically, it lets the client:
+
+* Verify the server is alive
+* Negotiate protocol version
+* Learn available:
+  * tools
+  * resources
+  * prompts (not implemented at the moment)
+
 
 ```
 import requests
@@ -69,6 +84,19 @@ print(response.text)
 ```
 
 ### List available tools
+
+An MCP tools request typically serves one or more of these purposes:
+* Discover available tools
+  * The client asks the server: “What functions or capabilities do you expose?”
+  * The server responds with a list of tools (e.g., search, query catalog, fetch metadata).
+* Understand tool schemas
+  * Each tool includes: Name, Description, Input schema (parameters), Output structure
+  * This allows the client (often an LLM) to know how to call the tool correctly.
+* Enable dynamic integration
+  * Rather than hardcoding APIs, the client can query tools at runtime and decide which tool to use based on user intent.
+* Support function-calling workflows
+  * After discovering tools, the client can generate a tool invocation request, pass structured arguments, or receive results and continue the interaction.
+
 
 ```
 import requests
