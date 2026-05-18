@@ -1,6 +1,6 @@
 Geoportal Server 3.1.0 includes various enhancements:
 * OpenSearch 3.x support
-* STAC updates and added MCP support!
+* STAC updates and added support for [Model Context Protocol](https://github.com/Esri/geoportal-server-catalog/wiki/Model-Context-Protocol)!
 * Security
 * Bug fixes
 
