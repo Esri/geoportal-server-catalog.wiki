@@ -8,7 +8,7 @@ This page contains information about the support for STAC and the corresponding 
 * [The STAC API](#the-stac-api)
 * [Populating STAC](#populating-stac)
 
-As of version 3.1.0, Geoportal Server implements the Model Context Protocol (MCP) for the STAC API (read-only). See the wiki page for [MCP support](Model Context Protocol)
+As of version 3.1.0, Geoportal Server implements the Model Context Protocol (MCP) for the STAC API (read-only). See the wiki page for [MCP support](https://github.com/Esri/geoportal-server-catalog/wiki/Model-Context-Protocol).
 
 ## Configure Geoportal Server for STAC
 
