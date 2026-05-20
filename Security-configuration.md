@@ -1,3 +1,39 @@
+## Configure Geoportal Authorization Server
+
+This is **mandatory** configuration and it is done in `WEB-INF/classes/config/config.properties`. It is recommended to use Environment variables. 
+Replace localhost with Geoportal Server hostname. If Geoportal is deployed in Beanstalk, do not use port number
+
+```
+  security.issuer=${GPT_ISSUER:http://localhost:9000}
+  security.ui.redirectUri=${GPT_UI_REDIRECTURI:http://localhost:8080/geoportal/callback.html}
+```
+
+## Configure client credentials for Geoportal API access.
+
+- Admin client for API Access 
+  
+```
+ security.api.admin.clientId=${GPT_API_ADMIN_CLIENTID:admin}
+```
+
+- Use the {bcrypt} prefix when storing a BCrypt-hashed secret, and {noop} when the value is stored in plain text. 
+  
+```
+ security.api.admin.clientSecret=${GPT_API_ADMIN_CLIENTSECRET:}
+ ```
+
+- Read-only client for API Access 
+  
+```
+security.api.read.clientId=${GPT_API_READ_CLIENTID:user}
+```
+
+- Use the {bcrypt} prefix when storing a BCrypt-hashed secret, and {noop} when the value is stored in plain text 
+  
+```
+   - security.api.read.clientSecret=${GPT_API_READ_CLIENTSECRET:}
+```
+
 ## Select authentication provider
 
 Geoportal Server supports 3 types of authentication providers: simple, LDAP, or ArcGIS Enterprise. Only one provider can be used. in `WEB-INF/classes/config/app-context.xml` comment out the unused providers, leaving the desired provider active.
@@ -6,37 +42,6 @@ For further details on configuring each provider see:
 - [Simple](Security-configuration-Simple)
 - [LDAP](Security-configuration-LDAP)
 - [ArcGIS Enterprise](Security-configuration-ArcGIS)
-
-## Configure Geoportal Authorization Server
-
-This is **mandatory** configuration and it is done in `WEB-INF/classes/config/config.properties`. It is recommended to use Environment variables. 
-Replace localhost with Geoportal Server hostname. If Geoportal is deployed in Beanstalk, do not use port number
-```
-  security.issuer=${GPT_ISSUER:http://localhost:9000}
-  security.ui.redirectUri=${GPT_UI_REDIRECTURI:http://localhost:8080/geoportal/callback.html}
-```
-
-## The following Client ID and Client Secret configuration is used for accessing the Geoportal API.
-- Admin client for API Access 
-```
- security.api.admin.clientId=${GPT_API_ADMIN_CLIENTID:admin}
-```
-
-- Use the {bcrypt} prefix when storing a BCrypt-hashed secret, and {noop} when the value is stored in plain text. 
-```
- security.api.admin.clientSecret=${GPT_API_ADMIN_CLIENTSECRET:}
- ```
-
-- Read-only client for API Access 
-```
-security.api.read.clientId=${GPT_API_READ_CLIENTID:user}
-```
-
-- Use the {bcrypt} prefix when storing a BCrypt-hashed secret, and {noop} when the value is stored in plain text 
-```
-   - security.api.read.clientSecret=${GPT_API_READ_CLIENTSECRET:}
-```
-
 
 ## Configure a custom index name
 
