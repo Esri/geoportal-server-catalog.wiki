@@ -72,3 +72,19 @@ security.secured-endpoints[21].roles=permitAll
 In `config.properties` in the various `security.secured-endpoints` lines, you will find the `roles` attribute. This attribute allows you to specify what role gets access to the specified URL pattern. The value of `roles` can take one of two forms:
 - `permitAll` - as expected, this allows any principal to access the endpoint, anonymous and authenticated. This is by default set for the read-only API endpoints.
 - a comma-separated list of `roles` values, where the roles are one of `USER`, `PUBLISHER`, or `ADMIN`. The roles are assigned to users either in `authentication-simple.xml` if simple authentication is used, or in LDAP/ArcGIS Enterprise if one those authentication providers are used.
+
+## RSA Key Configuration for JWT Signing (Load Balancer / Multi-Instance Deployments)
+For production with multiple server instances behind a load balancer, you MUST
+configure shared RSA keys. Without these, each instance generates its own keys
+at startup, causing JWT validation failures when requests hit different instances.
+
+To generate RSA keys, run **geoportal-server-catalog/geoportal/doc/jwt_rsa_key/generate-rsa-keys.bat** and set the resulting public and private keys as environment variables.
+
+Set via environment variables (recommended for production):
+```
+  GPT_JWT_RSA_PUBLICKEY=
+  GPT_JWT_RSA_PRIVATEKEY=
+  GPT_JWT_RSA_KEYID=
+```
+
+If not configured, keys are generated dynamically (suitable for single instance only).
