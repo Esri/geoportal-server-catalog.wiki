@@ -39,7 +39,7 @@ security.api.read.clientId=${GPT_API_READ_CLIENTID:user}
 Geoportal Server supports 3 types of authentication providers: simple, LDAP, or ArcGIS Enterprise. Only one provider can be used. in `WEB-INF/classes/config/app-context.xml` comment out the unused providers, leaving the desired provider active.
 
 For further details on configuring each provider see:
-- [Simple](Security-configuration-Simple)
+- [Simple](Security-configuration-Simple-4.x)
 - [LDAP](Security-configuration-LDAP)
 - [ArcGIS Enterprise](Security-configuration-ArcGIS)
 
