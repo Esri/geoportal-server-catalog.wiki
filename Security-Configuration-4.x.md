@@ -1,42 +1,47 @@
-## Select authentication provider
-
-Geoportal Server supports 3 types of authentication providers: simple, LDAP, or ArcGIS Enterprise. Only one provider can be used. in `WEB-INF/classes/config/app-context.xml` comment out the unused providers, leaving the desired provider active.
-
-For further details on configuring each provider see:
-- [Simple](Security-configuration-Simple-4.x)
-- [LDAP](Security-configuration-LDAP-4.x)
-- [ArcGIS Enterprise](Security-configuration-ArcGIS-4.x)
-
 ## Configure Geoportal Authorization Server
 
 This is **mandatory** configuration and it is done in `WEB-INF/classes/config/config.properties`. It is recommended to use Environment variables. 
-For local testing below deafult configuration works. For production deployment, replace localhost with Geoportal Server hostname. No port is required.
+Replace localhost with Geoportal Server hostname. If Geoportal is deployed in Beanstalk, do not use port number
+
 ```
   security.issuer=${GPT_ISSUER:http://localhost:9000}
   security.ui.redirectUri=${GPT_UI_REDIRECTURI:http://localhost:8080/geoportal/callback.html}
 ```
 
-## The following Client ID and Client Secret configuration is used for accessing the Geoportal API.
+## Configure client credentials for Geoportal API access.
+
 - Admin client for API Access 
+  
 ```
  security.api.admin.clientId=${GPT_API_ADMIN_CLIENTID:admin}
 ```
 
 - Use the {bcrypt} prefix when storing a BCrypt-hashed secret, and {noop} when the value is stored in plain text. 
+  
 ```
  security.api.admin.clientSecret=${GPT_API_ADMIN_CLIENTSECRET:}
  ```
 
 - Read-only client for API Access 
+  
 ```
 security.api.read.clientId=${GPT_API_READ_CLIENTID:user}
 ```
 
 - Use the {bcrypt} prefix when storing a BCrypt-hashed secret, and {noop} when the value is stored in plain text 
+  
 ```
    - security.api.read.clientSecret=${GPT_API_READ_CLIENTSECRET:}
 ```
 
+## Select authentication provider
+
+Geoportal Server supports 3 types of authentication providers: simple, LDAP, or ArcGIS Enterprise. Only one provider can be used. in `WEB-INF/classes/config/app-context.xml` comment out the unused providers, leaving the desired provider active.
+
+For further details on configuring each provider see:
+- [Simple](Security-configuration-Simple)
+- [LDAP](Security-configuration-LDAP)
+- [ArcGIS Enterprise](Security-configuration-ArcGIS)
 
 ## Configure a custom index name
 
@@ -67,3 +72,19 @@ security.secured-endpoints[21].roles=permitAll
 In `config.properties` in the various `security.secured-endpoints` lines, you will find the `roles` attribute. This attribute allows you to specify what role gets access to the specified URL pattern. The value of `roles` can take one of two forms:
 - `permitAll` - as expected, this allows any principal to access the endpoint, anonymous and authenticated. This is by default set for the read-only API endpoints.
 - a comma-separated list of `roles` values, where the roles are one of `USER`, `PUBLISHER`, or `ADMIN`. The roles are assigned to users either in `authentication-simple.xml` if simple authentication is used, or in LDAP/ArcGIS Enterprise if one those authentication providers are used.
+
+## RSA Key Configuration for JWT Signing (Load Balancer / Multi-Instance Deployments)
+For production with multiple server instances behind a load balancer, you MUST
+configure shared RSA keys. Without these, each instance generates its own keys
+at startup, causing JWT validation failures when requests hit different instances.
+
+To generate RSA keys, run **geoportal-server-catalog/geoportal/doc/jwt_rsa_key/generate-rsa-keys.bat** and set the resulting public and private keys as environment variables.
+
+Set via environment variables (recommended for production):
+```
+  GPT_JWT_RSA_PUBLICKEY=
+  GPT_JWT_RSA_PRIVATEKEY=
+  GPT_JWT_RSA_KEYID=
+```
+
+If not configured, keys are generated dynamically (suitable for single instance only).
