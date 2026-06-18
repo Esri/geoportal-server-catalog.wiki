@@ -40,8 +40,8 @@ Geoportal Server supports 3 types of authentication providers: simple, LDAP, or 
 
 For further details on configuring each provider see:
 - [Simple](Security-configuration-Simple-4.x)
-- [LDAP](Security-configuration-LDAP)
-- [ArcGIS Enterprise](Security-configuration-ArcGIS)
+- [LDAP](Security-configuration-LDAP-4.x)
+- [ArcGIS Enterprise](Security-configuration-ArcGIS-4.x)
 
 ## Configure a custom index name
 
