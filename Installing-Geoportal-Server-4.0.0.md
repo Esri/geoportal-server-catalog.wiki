@@ -55,7 +55,7 @@ The main configuration file for setting the cluster and node name(s) for Elastic
 
 ## Security configuration
 
-You can configure various authentication options such as simple, LDAP, OAuth2 in Geoportal. The main configuration file for security is  webapps/geoportal/WEB-INF/classes/config/config.properties and app-context.xml.
+You can configure various authentication options such as simple, LDAP, OAuth2 in Geoportal. The main configuration file for security is  webapps/geoportal/WEB-INF/classes/config/config.properties and app-context.xml. [Security Configuration detail](Security-configuration-4.x)
 
 * To configure geoportal to use simple authentication, see - [Security Configuration Simple](Security-configuration-Simple-4.x)
 * To configure geoportal to use LDAP authentication, see [Security configuration LDAP](Security-configuration-LDAP-4.x)
