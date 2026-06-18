@@ -3,9 +3,9 @@
 Geoportal Server supports 3 types of authentication providers: simple, LDAP, or ArcGIS Enterprise. Only one provider can be used. in `WEB-INF/classes/config/app-context.xml` comment out the unused providers, leaving the desired provider active.
 
 For further details on configuring each provider see:
-- [Simple](Security-configuration-Simple)
-- [LDAP](Security-configuration-LDAP)
-- [ArcGIS Enterprise](Security-configuration-ArcGIS)
+- [Simple](Security-configuration-Simple-4.x)
+- [LDAP](Security-configuration-LDAP-4.x)
+- [ArcGIS Enterprise](Security-configuration-ArcGIS-4.x)
 
 ## Configure Geoportal Authorization Server
 
