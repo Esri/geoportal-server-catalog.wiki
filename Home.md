@@ -35,7 +35,8 @@ Learn how to:
 Learn how to:
   * [Setup Catalog in an IDE](https://github.com/Esri/geoportal-server-catalog/wiki/Setup-Catalog-in-an-IDE)
   * [Configure the Index](https://github.com/Esri/geoportal-server-catalog/wiki/Index-configuration)
-  * Configure security for Geoportal Server Catalog
+  * [Configure security for Geoportal Server Catalog 4.x](Security-Configuration-4.x)
+  * Configure security for Geoportal Server Catalog 3.x
     * [Configure Security - Simple](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-Simple)
   	 * [Configure Security - LDAP](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-LDAP)
      * [Configure Security - ArcGIS](https://github.com/Esri/geoportal-server-catalog/wiki/Security-configuration-ArcGIS)
