@@ -27,8 +27,8 @@ Esri Geoportal Server consists of two separate modules -- **Catalog** and **Harv
   
 ### Installation and Upgrade
 Learn how to:
+- [Install Geoportal Server Catalog 4.0.0](https://github.com/Esri/geoportal-server-catalog/wiki/Installing-Geoportal-Server-4.0.0)
 - [Install Geoportal Server Catalog 3.x.x](https://github.com/Esri/geoportal-server-catalog/wiki/Installing-Geoportal-Server)
-- [Install Geoportal Server Catalog 4.0.0 - coming soon](https://github.com/Esri/geoportal-server-catalog/wiki/Installing-Geoportal-Server-4.0.0)
 - [Setup for high-availability or work with very large catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/High-availability-and-Large-Catalogs)
 
 ### Configure and Customize
@@ -64,21 +64,5 @@ Learn how to:
 ### Releases and Downloads
 [Click here](https://github.com/Esri/geoportal-server-catalog/releases) for release details.
 
-- 3.0.1 - July 8, 2025
-- 2.7.2 - October 4, 2024
-- 2.7.1 - December 21, 2023
-- 2.7.0 - June 16, 2023
-- 2.6.5 - December 17, 2021
-- 2.6.4 - July 8, 2020
-- 2.6.3 - April 7, 2020
-- 2.6.2 - May 3, 2019
-- 2.6.1 - October 9, 2018
-- 2.6.0 - May 7, 2018
-- 2.5.2 - March 2, 2018
-- 2.5.1 - September 28, 2017
-- 2.5.0 - January 6, 2017
-- 2.0.2 - December 21, 2016
-- 2.0.1 - June 24, 2016
-- 2.0.0 - May 5, 2016, the initial release of Esri Geoportal Server Catalog!
-- 1.x - Esri Geoportal Server v1 is now retired; its archive is [available here](https://github.com/Esri/geoportal-server)
+Esri Geoportal Server v1 is retired; its archive is [available here](https://github.com/Esri/geoportal-server)
 
