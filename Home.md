@@ -49,7 +49,7 @@ Learn how to:
   * [Configure to search other catalogs](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-geoportal-to-search-other-catalogs)
   * [Customize and use DCAT](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-Use-DCAT)   
   * [Configure collections](https://github.com/Esri/geoportal-server-catalog/wiki/Configure-Collections)
-  * [Configure Geoportal Server as a Spatio-Temporal Asset Catalog (STAC)](https://github.com/Esri/geoportal-server-catalog/wiki/Customize-and-use-STAC)
+  * [Configure Geoportal Server as a Spatio-Temporal Asset Catalog (STAC)](https://github.com/Esri/geoportal-server-catalog/wiki/Spatio%E2%80%90Temporal-Asset-Catalogs-(STAC))
   * [Other configurations](https://github.com/Esri/geoportal-server-catalog/wiki/Other-Configurations-For-Geoportal)
 
 ### CSW and the INSPIRE Discovery Service
