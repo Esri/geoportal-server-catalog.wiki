@@ -1,6 +1,6 @@
 ## Introduction
 
-As of 2.7.1 Geoportal Server implements [Spatio-Temporal Asset Catalogs (STAC)](https://github.com/radiantearth/stac-spec). The STAC family of specifications aim to standardize the way geospatial asset metadata is structured and queried. A 'spatiotemporal asset' is any file that represents information about the Earth captured in a certain space and time. Geoportal Server 3.0.1 adds various capabilities to its support for STAC.
+Since 2.7.1 Geoportal Server implements [Spatio-Temporal Asset Catalogs (STAC)](https://github.com/radiantearth/stac-spec). The STAC family of specifications aim to standardize the way geospatial asset metadata is structured and queried. A 'spatiotemporal asset' is any file that represents information about the Earth captured in a certain space and time. Geoportal Server 3.0.1 adds various capabilities to its support for STAC.
 
 This page contains information about the support for STAC and the corresponding [STAC API](https://github.com/radiantearth/stac-api-spec) in Geoportal Server.
 
@@ -139,6 +139,32 @@ Example:
 
 Note that it is possible to drive the STAC settings using environment variables. In order for a value for a configuration setting to be taken from an environment variable, change the `beans:property` value from `the_value` to `${environment_variable_name:the_value}`. The ${a:b} notation signals the Spring framework to look for the environment variable environment_variable. If it exists (for the account the Tomcat server runs in) then its value will be used, otherwise the value after the colon will be used.
 
+## Configuration options for Service Configuration Files - stac-*.json in src/main/resources/service/config
+
+JSON templates and settings used by the Geoportal Server catalog to build responses for its STAC API and OGC API - Records endpoints.
+
+Placeholders in `{braces}` (for example `{url}`, `{collectionId}`, `{itemId}`, `{itemCollectionId}`, `{currenttime}`, `{numberMatched}`, `{numberReturned}`, `{features}`) are substituted at runtime. Values starting with `$._source.` are JSONPath expressions evaluated against the Elasticsearch/OpenSearch hit.
+
+## STAC API files (`stac-*.json`)
+
+| File | Endpoint | Purpose |
+|------|----------|---------|
+| `stac-description.json` | `GET /` | Landing page (STAC `Catalog`): id, title, description, `conformsTo` list and links (`self`, `root`, `service-desc`, `conformance`, `data`, `search`, `queryables`). |
+| `stac-conformance.json` | `GET /conformance` | Conformance classes (STAC core, collections, item-search, OGC API Features, filter, CQL2 text/json, query) and a `parent` link to the landing page. Keep in sync with `conformsTo` in `stac-description.json`. |
+| `stac-api.json` | `GET /api` | OpenAPI 3.0.3 definition (`service-desc`). Contains an `api` array of OpenAPI documents for each STAC API part (core, collections, features, item-search, filter, etc.). Large file; edit with care. |
+| `stac-collections.json` | `GET /collections` | Template for the collections list. Defines the collection (`stac_version`, `stac_extensions`, `id`, `title`, `description`, `license`, spatial/temporal `extent`, `item_assets`) and top-level links (`self`, `root`, `parent`). |
+| `stac-collection-metadata.json` | `GET /collections/{collectionId}` | Links added to a single collection: `self`, `parent`, `queryables`, `items`, `root`. |
+| `stac-items.json` | `GET /collections/{id}/items`, `/search` | Item search response. `response` is the `FeatureCollection` envelope (timestamp, numberMatched, numberReturned, features, links -> `stac-itemLinks.json`). `featurePropPath` maps each index document to a STAC `Feature`: id, collection, bbox, geometry, `properties` (updated, datetime, eo:platform, eo:epsg, AcquisitionDate), `stac_extensions`, and item links. |
+| `stac-itemLinks.json` | Item search responses | Links for the item search response (paging etc.), referenced from `stac-items.json`. |
+| `stac-queryables.json` | `GET /queryables`, `/collections/{id}/queryables` | JSON Schema (draft 2019-09) listing fields usable in `filter`/`query` parameters (for example `id`, `collection`, `geometry`, `datetime`, `updated`, `properties.eo:*`, `properties.view:*`). Each entry has title, type, optional min/max and an optional `$ref` to the STAC extension schema. |
+| `stac-extension-prop.json` | Internal | Registry of supported STAC extensions: `eo`, `video`, `sar`, `pointcloud`, `processing`, `view`. For each, the schema `url` and the list of property names belonging to it. `pointcloud._notes` documents the field names of `pc:schemas` and `pc:statistics` objects. Used to decide which `stac_extensions` to emit for an item. |
+
+### Common edits
+
+- **Add an item property**: add the mapping in `stac-items.json`if source in opensearch is different than property name.For example -> `featurePropPath.properties.updated`. Optionally add a queryable in `stac-queryables.json`.
+- **Support a new STAC extension**: add it to `stac-extension-prop.json`, and to `stac_extensions` in `stac-items.json` and `stac-collections.json`.
+- **Change collection metadata** (title, license, extent): edit `stac-collections.json`.
+- **Advertise a new capability**: update `conformsTo` in both `stac-description.json` and `stac-conformance.json`, and the OpenAPI document in `stac-api.json`.
 
 ## The STAC API
 
