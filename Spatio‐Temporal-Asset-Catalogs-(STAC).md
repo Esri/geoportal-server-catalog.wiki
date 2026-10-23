@@ -163,12 +163,14 @@ For simple Authentication, generate token and then append token to request.
 
 ```
 1. Generate token ->
-POST http://localhost:8080/geoportal/oauth/token
+POST http://localhost:8080/geoportal/oauth2/token
 
-username:
-password:
-client_id:geoportal-client
-grant_type:password\
+client_id:
+client_secret:
+grant_type: client_credentials
+scope: api.read 
+OR
+api.read api.write
 
 2. Append token
 POST http://localhost:8080/geoportal/stac/collections/{collectionID}/items?access_token=token_generated_above
