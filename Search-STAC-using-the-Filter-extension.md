@@ -17,12 +17,13 @@ STAC item properties may be of different data types, such as text, long, double,
 
 ## Setup Field Mapping
 
-Starting with version 4.1.0:
+**Starting with version 4.1.0:**
+
 Field mapping is only required for _cat, _dt, or when the source field name differs from the property name.
 Changes to field mappings require re-indexing.
 For data indexed before 4.1.0, the previous configuration continues to work, where all fields are explicitly mapped using source.
 
-Before 4.1.0:  Unless you modify `WEB-INF/classes/config/elastic-mappings-7.json` directly before creating the index, you'll have to tell Geoportal Server what data type your fields are. Typically, it is not possible to change the data type or mapping of a field that already has data in the index. Geoportal Server can use the dynamic templates to make the index treat the data in the right data type. 
+**Before 4.1.0:**  Unless you modify `WEB-INF/classes/config/elastic-mappings-7.json` directly before creating the index, you'll have to tell Geoportal Server what data type your fields are. Typically, it is not possible to change the data type or mapping of a field that already has data in the index. Geoportal Server can use the dynamic templates to make the index treat the data in the right data type. 
 
 Predefined dynamic templates include:
 
@@ -47,26 +48,21 @@ For oriented imagery, you may have the following mapping of a few of the image a
 
 ## Update STAC configuration files
 
-When Geoportal Server outputs STAC responses, it uses a series of template files to populate the response. Update the template files `stac-item.json`, `stac-items.json`, and `stac-queryables.json` in `geoportal/WEB-INF/classes/service/config` with the fields and extensions you're using. For example, in `stac-item.json` you may find a section like below:
+When Geoportal Server outputs STAC responses, it uses a series of template files to populate the response. Update the template files `stac-items.json`, and `stac-queryables.json` in `geoportal/WEB-INF/classes/service/config` with the fields and extensions you're using. Fields needed to be added in properties, only if source is different than property name. For example, in `stac-items.json` you may find a section like below:
 
 ```
   ...
-  "properties": {
-    "updated": "$._source.sys_modified_dt",
-    "datetime": "$._source.sys_modified_dt",
-    
-    "eo:sun_azimuth": "$._source.properties._SunAzimuth_l",
-    "eo:sun_elevation": "$._source.properties._SunZenith_l",
-    "eo:cloud_cover": "$._source.properties._CloudCover_l",
-
-    "CameraRoll": "$._source.properties.CameraRoll_d",
-    "Name": "$._source.properties.Name",
-    "CameraPitch": "$._source.properties.CameraPitch_d",
-    "CameraHeading": "$._source.properties.CameraHeading_d",
+   "properties": {
+      "updated": "$._source.sys_modified_dt",
+      "datetime": "$._source.sys_modified_dt",
+      "eo:platform": "$._source.properties.src_harvested_dataset_s",
+      "eo:epsg": 4326,
+      "AcquisitionDate": "$._source.properties.AcquisitionDate_dt"
+    }
 
 ```
 
-This indicates that the STAC item has properties like `eo:sun_azimuth` that in this example is mapped to `$._source.properties._SunAzimuth_l`.
+This indicates that the STAC item has properties like `AcquisitionDate` that in this example is mapped to `$._source.properties.AcquisitionDate_dt`.
 
 ## Reference STAC Extensions
 
