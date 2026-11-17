@@ -19,11 +19,19 @@ STAC item properties may be of different data types, such as text, long, double,
 
 **Starting with version 4.1.0:**
 
-Field mapping is only required for _cat, _dt, or when the source field name differs from the property name.
+Field mapping is only required for **_cat, _dt,** or when the source field name differs from the property name.
 Changes to field mappings require re-indexing.
 For data indexed before 4.1.0, the previous configuration continues to work, where all fields are explicitly mapped using source.
+```
+        <beans:value>eo:platform=src_harvested_dataset_s</beans:value> 
+	<beans:value>LocationHierarchy=properties.location_hierarchy_cat</beans:value>
+	<beans:value>AcquisitionDate=properties.AcquisitionDate_dt</beans:value>              
+        <beans:value>status=sys_approval_status_s</beans:value>	
+```
 
-**Before 4.1.0:**  Unless you modify `WEB-INF/classes/config/elastic-mappings-7.json` directly before creating the index, you'll have to tell Geoportal Server what data type your fields are. Typically, it is not possible to change the data type or mapping of a field that already has data in the index. Geoportal Server can use the dynamic templates to make the index treat the data in the right data type. 
+
+**Before 4.1.0:** The section below applies to Geoportal versions prior to 4.1.0.
+Unless you modify `WEB-INF/classes/config/elastic-mappings-7.json` directly before creating the index, you'll have to tell Geoportal Server what data type your fields are. Typically, it is not possible to change the data type or mapping of a field that already has data in the index. Geoportal Server can use the dynamic templates to make the index treat the data in the right data type. 
 
 Predefined dynamic templates include:
 
@@ -48,7 +56,9 @@ For oriented imagery, you may have the following mapping of a few of the image a
 
 ## Update STAC configuration files
 
-When Geoportal Server outputs STAC responses, it uses a series of template files to populate the response. Update the template files `stac-items.json`, and `stac-queryables.json` in `geoportal/WEB-INF/classes/service/config` with the fields and extensions you're using. Fields needed to be added in properties, only if source is different than property name. For example, in `stac-items.json` you may find a section like below:
+When Geoportal Server outputs STAC responses, it uses a series of template files to populate the response. Update the template files `stac-items.json`, and `stac-queryables.json` in `geoportal/WEB-INF/classes/service/config` with the fields and extensions you're using. 
+
+Starting 4.1.0, fields needed to be added in properties, only if source is different than property name. For example, in `stac-items.json` you may find a section like below:
 
 ```
   ...
