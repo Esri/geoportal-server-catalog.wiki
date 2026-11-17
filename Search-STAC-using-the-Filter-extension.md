@@ -17,7 +17,12 @@ STAC item properties may be of different data types, such as text, long, double,
 
 ## Setup Field Mapping
 
-Unless you modify `WEB-INF/classes/config/elastic-mappings-7.json` directly before creating the index, you'll have to tell Geoportal Server what data type your fields are. Typically, it is not possible to change the data type or mapping of a field that already has data in the index. Geoportal Server can use the dynamic templates to make the index treat the data in the right data type. 
+Starting with version 4.1.0:
+Field mapping is only required for _cat, _dt, or when the source field name differs from the property name.
+Changes to field mappings require re-indexing.
+For data indexed before 4.1.0, the previous configuration continues to work, where all fields are explicitly mapped using source.
+
+Before 4.1.0:  Unless you modify `WEB-INF/classes/config/elastic-mappings-7.json` directly before creating the index, you'll have to tell Geoportal Server what data type your fields are. Typically, it is not possible to change the data type or mapping of a field that already has data in the index. Geoportal Server can use the dynamic templates to make the index treat the data in the right data type. 
 
 Predefined dynamic templates include:
 
