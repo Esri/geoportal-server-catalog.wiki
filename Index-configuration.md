@@ -46,7 +46,7 @@ collectionIndexName | The name of the index that stores Collection metadata. **N
 indexNameIsAlias | If indexName is an alias for the index name. When Geoportal starts for the first time, it will create an index named "metadata_v1" and aliased as "metadata" by default. If for some reason you want to start with a new empty index, change the `indexName` is sufficient.
 autoCreateIndex | If set to "true", index will be created when Geoportal starts and finds the index does not exist.
 allowFileId | If set to "true", you can use the metadata file id as the id in the index, the id will not be used if the id contains forward slash (e.g. in urls).
-mappingsFile | The location of Geoportal mapping defines field mappings for the search engine.
+mappingsFile7 | The location of Geoportal mapping defines field mappings for the search engine.
 nodes |this contain the nodes for search index cluster, default is localhost.
 
 ### Configure Geoportal to use Elasticsearch with multiple nodes 
