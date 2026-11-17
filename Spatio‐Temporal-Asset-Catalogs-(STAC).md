@@ -24,14 +24,12 @@ In `geoportalContext` the following settings are important when configuring Geop
 ```
   <beans:bean id="geoportalContext" class="com.esri.geoportal.context.GeoportalContext">
     ...
-    <beans:property name="supportsCollections" value="true" />
     <beans:property name="geometryService" value="${gpt_geometryService:}" />
     ...
   </beans:bean>
 ```
 Parameter Name | Description
 -------------- | ------------
-supportsCollections| Determines whether Geoportal Server is configured to allow assigning metadata content (or STAC items in this case) to collections. true or false. For STAC this must be set to true.
 geometryService| This property is the URL to an ArcGIS GIS Server Geometry Service `https://www.example.com/arcgis/rest/services/Utilities/Geometry/GeometryServer`. If this property is set, Geoportal Server's STAC supports projecting STAC geometries between coordinate reference systems (CRS) as well as validate if an STAC Item geometry intersects the STAC Collection geometry (see below).
 
 #### elasticContext
@@ -99,7 +97,7 @@ stacBboxSize| When allowing Geoportal Server to generate a `bbox` for a STAC ite
 geomWKTField| For some applications, there is the possibility to store one or more geometries of different types in the same STAC item. These geometries are stored a well-known-text (WKT) strings in a STAC item property named based on the `geomWKTField` value. See the more detailed explanation below.
 geomCRSField| When submitting/requesting STAC items in CRS different from the default EPSG:4326, the CRS of the request is included in this STAC Item property.
 validationRules|rule definition string:<br/>rule_type ::= <type_unique> \| <type_intersects_collection><br/>type_unique ::= 'unique \| ' <field1_name>,<field2_name>,...,<fieldN_name><br/>type_intersects_collection ::= 'intersects_collection'<br/>type_geometry_source_matches ::= 'geometry_source_matches'<br/>type_match_expression ::= match_expression \| <field_name>,<reg_expression><br/>type_mandatory_fields ::= mandatory_fields \| <field_name1>,<field_name2><br/>
-fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_field_name<br/>stac_field_name=index_field_name ::= name + [_txt \| _s \| _b \| _i \| _l \| _f \| _d \| _dt \| _cat ]<br/>_txt ::= free text field<br/>_s ::= keyword field<br/>_b ::= boolean field<br/>_i ::= integer field<br/>_l ::= long field<br/>_f ::= float field<br/>_d ::= double field<br/>_dt ::= date field: e.g. 2025-01-16T11:35:56.732Z<br/>_cat ::= hierarchical category field: e.g. continent > country > state/province > county/municipality > city > neighborhood ...<br/>          
+fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_field_name<br/>stac_field_name=index_field_name ::= name <br> Starting release 4.1.0, Field mapping is only required for _cat, _dt, or when the source field name differs from the property name. Changes to field mappings require re-indexing. For data indexed before 4.1.0, the previous configuration continues to work, where all fields are explicitly mapped using source. <br/>_dt ::= date field: e.g. 2025-01-16T11:35:56.732Z<br/>_cat ::= hierarchical category field: e.g. continent > country > state/province > county/municipality > city > neighborhood ...<br/>          
 
 ### Multiple Geometries per STAC Item
 
