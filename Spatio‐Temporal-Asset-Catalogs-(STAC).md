@@ -65,6 +65,7 @@ In `stacContext` the following settings are important when configuring Geoportal
     <beans:property name="stacBboxSize" value="${gpt_stacBboxSize:0.00001}" />    
     <beans:property name="geomWKTField" value="${gpt_geomWKTField:}" />
     <beans:property name="geomCRSField" value="${gpt_geomCRSField:}" /> 
+    <beans:property name="keepAllExtensions" value="${gpt_keepAllExtensions:true}" /> 
     <beans:property name="validationRules">
       <beans:list>
         <beans:value>unique|properties.fieldname</beans:value>
@@ -96,6 +97,7 @@ canStacAutogenerateBbox| If true, Geoportal Server will generate a bounding box 
 stacBboxSize| When allowing Geoportal Server to generate a `bbox` for a STAC item, set this value to be the 'radius' of the bbox generated for Point geometries. The bounding coordinates of the bbox will be set this distance away from the submitted Point geometry. For Polyline or Polygon geometries, the `stacBboxSize` is unused and instead the bbox will be determined based on minimum and maximum bounding coordinates of the geometry.
 geomWKTField| For some applications, there is the possibility to store one or more geometries of different types in the same STAC item. These geometries are stored a well-known-text (WKT) strings in a STAC item property named based on the `geomWKTField` value. See the more detailed explanation below.
 geomCRSField| When submitting/requesting STAC items in CRS different from the default EPSG:4326, the CRS of the request is included in this STAC Item property.
+keepAllExtensions| If true, the STAC Item retains all stac_extensions submitted with the item, regardless of whether the item contains properties defined by those extensions.If false, the STAC Item includes only the stac_extensions for which corresponding extension properties are present in the item.
 validationRules|rule definition string:<br/>rule_type ::= <type_unique> \| <type_intersects_collection><br/>type_unique ::= 'unique \| ' <field1_name>,<field2_name>,...,<fieldN_name><br/>type_intersects_collection ::= 'intersects_collection'<br/>type_geometry_source_matches ::= 'geometry_source_matches'<br/>type_match_expression ::= match_expression \| <field_name>,<reg_expression><br/>type_mandatory_fields ::= mandatory_fields \| <field_name1>,<field_name2><br/>
 fieldMappings|field mapping string:<br/>field_mapping ::= stac_field_name=index_field_name<br/>stac_field_name=index_field_name ::= name <br> Starting release 4.1.0, Field mapping is only required for _cat, _dt, or when the source field name differs from the property name. Changes to field mappings require re-indexing. For data indexed before 4.1.0, the previous configuration continues to work, where all fields are explicitly mapped using source. <br/>_dt ::= date field: e.g. 2025-01-16T11:35:56.732Z<br/>_cat ::= hierarchical category field: e.g. continent > country > state/province > county/municipality > city > neighborhood ...<br/>          
 
