@@ -18,8 +18,7 @@ This section describes index related parameters within geoportal, the parameters
 		<beans:property name="collectionIndexName" value="${gpt_collectionIndexName:collections}" />
 		<beans:property name="indexNameIsAlias" value="true" />
 		<beans:property name="autoCreateIndex" value="true" />
-		<beans:property name="allowFileId" value="false" />
-		<beans:property name="mappingsFile" value="${gpt_mappingsFile:config/elastic-mappings.json}" />
+		<beans:property name="allowFileId" value="false" />		
 		<beans:property name="mappingsFile7" value="${gpt_mappingsFile:config/elastic-mappings-7.json}" />
 		<beans:property name="httpPort" value="9200" />		
 		<beans:property name="proxyBufferSize" value="8192" />
