@@ -51,7 +51,7 @@ Even though we have built and tested Geoportal Server with the system environmen
 
 ## Main configuration file
 
-The main configuration file for setting the cluster and node name(s) for Elasticsearch cluster is webapps/geoportal/WEB-INF/classes/config/app-context.xml. By default, Geoportal is configured to look on the localhost for a cluster named elasticsearch. If you need to change any of the Elasticsearch or OpenSearch related configuration, please see [Search Engine configuration](Search-engine-configuration) and [Index configuration](Index-configuration.md).
+The main configuration file for setting the cluster and node name(s) for Elasticsearch cluster is webapps/geoportal/WEB-INF/classes/config/app-context.xml. By default, Geoportal is configured to look on the localhost for a cluster named elasticsearch. If you need to change any of the Elasticsearch or OpenSearch related configuration, please see [Search Engine configuration](Search-engine-configuration) and [Index configuration](Index-configuration).
 
 ## Security configuration
 
