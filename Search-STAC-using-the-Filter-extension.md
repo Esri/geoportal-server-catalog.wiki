@@ -23,10 +23,10 @@ Field mapping is only required for **_cat, _dt,** or when the source field name 
 Changes to field mappings require re-indexing.
 For data indexed before 4.1.0, the previous configuration continues to work, where all fields are explicitly mapped using source.
 ```
-        <beans:value>eo:platform=src_harvested_dataset_s</beans:value> 
-	<beans:value>LocationHierarchy=properties.location_hierarchy_cat</beans:value>
-	<beans:value>AcquisitionDate=properties.AcquisitionDate_dt</beans:value>              
-        <beans:value>status=sys_approval_status_s</beans:value>	
+<beans:value>eo:platform=src_harvested_dataset_s</beans:value> 
+<beans:value>LocationHierarchy=properties.location_hierarchy_cat</beans:value>
+<beans:value>AcquisitionDate=properties.AcquisitionDate_dt</beans:value>              
+<beans:value>status=sys_approval_status_s</beans:value>	
 ```
 
 
