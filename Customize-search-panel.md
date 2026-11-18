@@ -29,22 +29,23 @@ The search panel consists of many search facets, you can add, delete or update t
 
 The map search facet allows for spatially filtering the catalog by limiting results to be within or overlapping with the visible extent of the map. There is no need to draw a box on the map, just zoom to your area of interest and select the filter option.
 
-The contents of the map is controlled by the settings in [app-config.js](https://github.com/Esri/geoportal-server-catalog/blob/master/geoportal/src/main/webapp/app/context/app-config.js):
+The contents of the map is controlled by the settings in [config.properties](https://github.com/Esri/geoportal-server-catalog/blob/master/geoportal/src/main/resources/config/config.properties):
 
 ```
-  searchMap: {
-    basemap: "streets",
-    basemapUrl: "",
-    isTiled: false,
-    autoResize: true,
-    wrapAround180: true,
-    center: [-98, 40],
-    zoom: 3
-  },
+appui.searchMap.basemap=streets
+appui.searchMap.threeDBasemap=streets-vector
+appui.searchMap.basemapUrl=
+appui.searchMap.isTiled=false
+appui.searchMap.autoResize=true
+appui.searchMap.wrapAround180=true
+# comma-separated [longitude,latitude] -> converted to a JSON array of numbers
+appui.searchMap.center=-98,40
+appui.searchMap.zoom=2
 ``` 
 
 where:
 - `basemap` = one of the named basemaps in ArcGIS Online
+- `threeDBasemap` = one of the named 3d basemaps in ArcGIS Online
 - `basemapUrl` = URL to an ArcGIS Server Map Service to be used instead of the named basemap. Use either `basemap` or `basemapUrl`.
 - `isTiled` = indicates if the map is tiled or not
 - `autoResize` = unused at the moment
@@ -52,7 +53,7 @@ where:
 - `center` = the center the map will orient on
 - `zoom` = zoom level. low number is zoomed out, high number is zoomed in. This depends on the zoom levels defined in the named basemap and uses typical zoom levels common in tiled web maps.
 
-It is also possible to add multiple locators to the map to support finding your area of interest. In order to do this include the following in the `searchMap` object in `app-config.js`:
+It is also possible to add multiple locators to the map to support finding your area of interest. In order to do this include the following in the `searchMap` object in `config.properties`:
 
 ```
     locatorParams: {  
