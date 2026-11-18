@@ -118,31 +118,29 @@ PUT _cluster/settings
   * Modify the line `this.appConfig.searchMap.basemap = "geoportalCustom";`
     and replace "geoportalCustom" with the name of your locally hosted basemap service
 
-* Update `...\webapps\geoportal\app\context\app-config.js`
+* Update `...\webapps\geoportal\WEB-INF\classes\config\config.properties`
 
   * Update value for "searchmap" to a local ArcGIS map
     service url, for example change from:
 
-    ```javascript
-    searchMap: {
-      basemap: "streets",
-      autoResize: true, 
-      wrapAround180: true,
-      center: [-98, 40], 
-      zoom: 3
-    },
-    ```
+ ```
+appui.searchMap.basemap=streets
+appui.searchMap.threeDBasemap=streets-vector
+appui.searchMap.basemapUrl=
+appui.searchMap.isTiled=false
+appui.searchMap.autoResize=true
+appui.searchMap.wrapAround180=true
+appui.searchMap.center=-98,40
+appui.searchMap.zoom=2
+```
 
     to something like this:
 
-    ```javascript
-    searchMap: {
-      isTiled: false,
-      autoResize: true,
-      basemapUrl: "https://servername:6443/arcgis/rest/services/SampleWorldCities/MapServer",
-      autoResize: true
-     },
-    ```
+```
+appui.searchMap.basemapUrl=https://servername:6443/arcgis/rest/services/SampleWorldCities/MapServer
+appui.searchMap.isTiled=false
+appui.searchMap.autoResize=true
+```
 
     Note that the `isTiled` value must match the type of basemap used.
     In the current version ONLY tiled basemap services are supported. If a dynamic map is required, please see <https://github.com/Esri/geoportal-server-catalog/pull/452> for code changes required.
