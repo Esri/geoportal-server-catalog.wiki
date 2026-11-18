@@ -41,10 +41,7 @@ All endpoints are relative to your Geoportal URL, e.g. `http://host/geoportal`.
 
 ### Paging datasets
 
-`/dcat3/dataset` supports two styles:
-
-- **Deep paging:** `limit`, `searchAfter`, `searchBefore`. The response includes `next` and `previous` links.
-- **Offset paging with filter:** `from`, `size`, `sort`, `esdsl`.
+`/dcat3/dataset` supports **Deep paging:** with `limit` The response includes `next` and `previous` links.
 
 ### Dataset series members
 
@@ -54,7 +51,7 @@ Add `includeSeriesMember=true` (or `members=true` on a single series) to include
 
 ### Profiles
 
-Every endpoint accepts an optional `profile` parameter: `us` or `world` (case-insensitive). It selects the field mapping used. If omitted, the default profile is used. Any other value returns HTTP `400`.
+Every endpoint accepts an optional `profile` parameter: `us` or `world` (case-insensitive). It selects the field mapping used. If omitted, the default profile (**us**) is used. Any other value returns HTTP `400`.
 
 Example: `/dcat3/dataset?profile=world&limit=50`
 
