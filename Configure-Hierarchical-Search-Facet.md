@@ -42,17 +42,13 @@ In some cases, there might be situation that the metadata itself does not contai
  Following are the steps (in addition to the steps above):
 
 * Enable setField editing
-  * Open geoportal/src/main/webapp/app/context/app-config.js in editor
+  * Open geoportal\WEB-INF\classes\config\config.properties in editor
   * Find the following section
 
-    ``
-  edit: {
-    setField: {
-      allow: false,
-      adminOnly: false
-    }
-  },
-    ``
+ ```
+    appui.edit.setField.allow=false
+    appui.edit.setField.adminOnly=false
+ ```
   * Set allow to true
   * Set adminOnly to true
   * Save the changes
