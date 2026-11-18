@@ -19,16 +19,11 @@ This option enable metadata owner/administrator to change the status of a metada
 
 ### Enable tags and set fields for metadata 
 This option enable metadata owner/administrator to add tags for a metadata record, it can even be used to add custom JSON fields, the configuration parameters is located at 
-[Tomcat8]\webapps\geoportal2\app\context\app-config.js
+[Tomcat11]\webapps\geoportal\WEB-INF\classes\config\config.properties
 
-
- ```
-  edit: {
-    setField: {
-      allow: false,
-      adminOnly: false
-    }
-  },
+```
+appui.edit.setField.allow=false
+appui.edit.setField.adminOnly=false
 ```  
 
  * Set allow to "true" to enable add tags and set fields. By enabling it, administrator/owner will be able to add tags (comma separated) for metadata, and add custom JSON fields to the metadata. 
@@ -49,11 +44,11 @@ This option enable metadata translation when publishing metadata, for example, w
   (available from 2.6.1) 
 This option enable custom links (e.g. thumbnail, project metadata, granules, ftp_download, http_download, etc.) to be shown separately instead of just one "links" in search results for iso metadata 
 
- * Open geoportal\app\context\app-config.js
+ * Open webapps\geoportal\WEB-INF\classes\config\config.properties
  * Set the following parameter to desired value:
- ```
-    showLinks: true,
-    showCustomLinks: true
+```
+appui.searchResults.showLinks=true
+appui.searchResults.showCustomLinks=true
 ```    
 * It is also possible to customize this.
 
