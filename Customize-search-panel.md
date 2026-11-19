@@ -56,30 +56,7 @@ where:
 It is also possible to add multiple locators to the map to support finding your area of interest. In order to do this include the following in the `searchMap` object in `config.properties`:
 
 ```
-    locatorParams: {  
-      sources: [
-        {
-          url: "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
-          name: "World Locator",
-          singleLineFieldName: "SingleLine",
-          placeholder: "Search by Address",
-          countryCode: "US",
-          maxResults: 10,
-          searchInCurrentMapExtent: false,
-          type: "locator"
-        },
-        {
-          url: "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer",
-          name: "Regional Locator",
-          singleLineFieldName: "SingleLine",
-          placeholder: "Search by Address",
-          countryCode: "US",
-          maxResults: 10,
-          searchInCurrentMapExtent: true,
-          type: "locator"
-        }
-      ]
-    }
+appui.searchMap.locatorParams={"sources":[{"url":"https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer","name":"World Locator","singleLineFieldName":"SingleLine","placeholder":"Search by Address","countryCode":"US","maxResults":10,"searchInCurrentMapExtent":false,"type":"locator"},{"url":"https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer","name":"Regional Locator","singleLineFieldName":"SingleLine","placeholder":"Search by Address","countryCode":"US","maxResults":10,"searchInCurrentMapExtent":true,"type":"locator"}]}   
 ```
 
 where:
