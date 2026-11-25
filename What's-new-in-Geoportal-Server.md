@@ -1,7 +1,31 @@
+# Version 4.1.0
+
+## Highlights
+- **DCAT-US 3.0 support** with profile-driven mapping.
+- **STAC editing enhancements**: item/collection editors, validation, bulk delete.
+- **Security hardening** of the `/elastic` proxy and search endpoints.
+
+## DCAT-US 3.0
+- New DCAT-US 3.0 profile served alongside the unchanged DCAT-US 1.1 (`/dcat.json`).
+- Endpoints: `/dcat3.json` (cached; 202 while the first build runs), `/dcat3/catalog.json`, `/dcat3/dataset[/{id}]`, `/dcat3/datasetSeries[/{id}]`, `/dcat3/dataService/{id}`, `/dcat3/rebuild` (authenticated).
+- `profile=us|world` selects the field mapping; mappings and defaults are in `service/config/dcat3.json`.
+- Settings are in `app-dcat3.xml` and `gpt_dcat3*` environment variables.
+
+## STAC
+- **Items**: new Add/Edit editor with geometry tools, assets, extra properties, Item Id validation and a background **Delete All Items** button.
+- **Collections**: richer editor (extensions, license, keywords, summaries, providers, contacts),
+- **`stac-items.json`**: add an entry under `featurePropPath.properties` only when the index field name differs from the property name.
+
+## Security / Hardening
+- `/elastic` proxy restricted to `/elastic/_search`; other paths, scroll and script queries are blocked.
+- Query string and `/_search` body are validated for allowed parameters and paths.
+
+## Configuration
+- **`app-config.js` removed**; application configuration is consolidated in `config.properties`.
+
+
+
 # Version 4.0.0
-
-Geoportal Server 4.0.0 includes various enhancements:
-
 
 ## 🚀 Platform Upgrades
 - Upgraded to **JDK 25** for improved performance and latest language features  
