@@ -7,7 +7,7 @@ Learn how to install, configure, customize, and use **Esri Geoportal Server Cata
 -----
 
 ## Using Esri Geoportal Server
-Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal3)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
+Try it out on our live [sandbox site](http://gpt.geocloud.com/geoportal)! Interested in imagery catalogs? This configuration contains over 100,000 images in its [catalog](https://geoss.esri.com/imagecatalog)
 
 ### User Guide
 Learn how to [search and find records in Esri Geoportal Server](https://github.com/Esri/geoportal-server-catalog/wiki/How-to-find-records)
