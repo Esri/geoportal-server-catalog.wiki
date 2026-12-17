@@ -17,8 +17,8 @@ For instruction about configuring geoportal server harvester for disconnected en
     * Service Item ID of the published basemap service
     * Map type (tiled or dynamic) of the published basemap service
 
-* Install a Tomcat server and deploy Geoportal as described in [Installing Geoportal Server](Installing-Geoportal-Server-2.6.5.md)
-* Make sure the CA certificate that has generated the server certificate for ArcGIS Server and Portal is added to the truststore you configure Tomcat to use. See <https://tomcat.apache.org/tomcat-9.0-doc/ssl-howto.html> for more information.
+* Install a Tomcat server and deploy Geoportal as described in [Installing Geoportal Server](https://github.com/Esri/geoportal-server-catalog/wiki/Installing-Geoportal-Server-4.x.x)
+* Make sure the CA certificate that has generated the server certificate for ArcGIS Server and Portal is added to the truststore you configure Tomcat to use. See <https://tomcat.apache.org/tomcat-11.0-doc/ssl-howto.html> for more information.
 
 To avoid configuration issues, make sure that the web server, ArcGIS and Tomcat all use the same access method, i.e. http or https (preferred).
 
