@@ -27,10 +27,9 @@ Note: The example configuration is installed on a Windows machine with IIS liste
 #### Setup a local version of ArcGIS Maps SDK for JavaScript (JSAPI)
 
 * Download the **4.34** API package from [Downloads](https://developers.arcgis.com/javascript/latest/downloads-and-previous-versions)
+* Unzip and copy the content of arcgis_js_v434_api\arcgis_js_api\javascript\4.34 to inetpub\wwwroot\arcgis_js_api\library\4.34
 
-* Follow the install.html file included in the API download.
-* Ensure the `init.js` is set as the default file for the virtual directory for the JSAPI.
-    The path to your `init.js` should look something like this `C:\inetpub\wwwroot\arcgis_js_api\library\4.34\4.34\init.js`
+  Follow the install.html file included in the API download for detailed instructions
 
 * Make sure to configure CORS using `Access-Control-Allow-Origin` if you are running JSAPI on another web server than the one running Geoportal.
 
@@ -49,8 +48,8 @@ Note: The example configuration is installed on a Windows machine with IIS liste
   </configuration>
   ```
 
-* Verify that JSAPI is accessible as <https://servername/arcgis_js_api/library/4.34/4.34/>
-
+* Verify that JSAPI is accessible as <https://servername/arcgis_js_api/library/4.34/>
+Download 3.36 API (instructions pending)
 #### Use locally hosted XML schemas and other resources
 
 Geoportal uses Spring Framework and some other resources, you will need to download the Spring Framework XSDs and host them locally
