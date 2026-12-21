@@ -26,11 +26,11 @@ Note: The example configuration is installed on a Windows machine with IIS liste
 
 #### Setup a local version of ArcGIS Maps SDK for JavaScript (JSAPI)
 
-* Please visit <https://developers.arcgis.com/javascript/3/jshelp/intro_accessapi.html> for more information about the JSAPI, and download and installation instructions. The supported version of the JSAPI is from 3.36 up to 3.46.
+* Download the **4.34** API package from [Downloads](https://developers.arcgis.com/javascript/latest/downloads-and-previous-versions)
+
+* Follow the install.html file included in the API download.
 * Ensure the `init.js` is set as the default file for the virtual directory for the JSAPI.
-  
-  * For IIS, the instructions are available [online via Microsoft](https://support.microsoft.com/en-us/help/320051/how-to-configure-the-default-document-in-internet-information-services).
-    The path to your `init.js` should look something like this `C:\inetpub\wwwroot\arcgis_js_api\library\3.36\3.36\init.js`
+    The path to your `init.js` should look something like this `C:\inetpub\wwwroot\arcgis_js_api\library\4.34\4.34\init.js`
 
 * Make sure to configure CORS using `Access-Control-Allow-Origin` if you are running JSAPI on another web server than the one running Geoportal.
 
@@ -49,7 +49,7 @@ Note: The example configuration is installed on a Windows machine with IIS liste
   </configuration>
   ```
 
-* Verify that JSAPI is accessible as <https://servername/arcgis_js_api/library/3.36/3.36/>
+* Verify that JSAPI is accessible as <https://servername/arcgis_js_api/library/4.34/4.34/>
 
 #### Use locally hosted XML schemas and other resources
 
@@ -147,18 +147,19 @@ appui.searchMap.autoResize=true
 
 * Update `...\webapps\geoportal\index.html`
 
-  * Replace url to JSAPI with url for the local instance, for example: <https://servername/arcgis_js_api/library/3.36/3.36/> and the same for the downloaded locally hosted `c3.min.js` I.e. replace links like these :
+  * Replace url to JSAPI with url for the local instance, for example: <https://js.arcgis.com/4.34/esri/css/main.css> and the same for the downloaded locally hosted links like these :
 
     ```html
     ...
-    <link rel="stylesheet" href="//js.arcgis.com/3.36/esri/themes/calcite/dijit/calcite.css">
-    <link rel="stylesheet" href="//js.arcgis.com/3.36/esri/themes/calcite/esri/esri.css">
-    <link rel="stylesheet" href="//js.arcgis.com/3.36/esri/dijit/metadata/css/gxe.css"/>
-    <link rel="stylesheet" href="//js.arcgis.com/3.36/esri/dijit/metadata/css/gxe-calcite.css"/>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.34/esri/css/main.css">
+    <link rel="stylesheet" href="https://js.arcgis.com/3.36/esri/themes/calcite/dijit/calcite.css">
+    <link rel="stylesheet" href="https://js.arcgis.com/3.36/esri/themes/calcite/esri/esri.css">
+    <link rel="stylesheet" href="https://js.arcgis.com/3.36/esri/dijit/metadata/css/gxe.css"/>
+    <link rel="stylesheet" href="https://js.arcgis.com/3.36/esri/dijit/metadata/css/gxe-calcite.css"/>
     ...
-    <script src="//cdnjs.cloudflare.com/ajax/libs/c3/0.4.10/c3.min.js"></script>
+   
     ...
-    <script src="//js.arcgis.com/3.36/"></script>
+    <script src="https://js.arcgis.com/3.36/"></script>
     ...
     ```
 
@@ -166,36 +167,34 @@ appui.searchMap.autoResize=true
 
     ```html
     ...
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/themes/calcite/dijit/calcite.css">
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/themes/calcite/esri/esri.css">
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/dijit/metadata/css/gxe.css"/>
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/dijit/metadata/css/gxe-calcite.css"/>
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/4.34/esri/css/main.css">
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/themes/calcite/dijit/calcite.css">
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/themes/calcite/esri/esri.css">
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/dijit/metadata/css/gxe.css"/>
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/dijit/metadata/css/gxe-calcite.css"/>
     ...
-    <script src="https://servername/c3.min.js"></script>
-    ...
-    <script src="//servername/arcgis_js_api/library/3.36/3.36/"></script>
+      <script src="//servername/arcgis_js_api/library/3.36/3.36/"></script>
     ...
     ```
-
-
+* Update `...\webapps\geoportal\lib\init.js`
+    ```
+        {
+              name: "esri4",
+              location: "https://js.arcgis.com/4.34/esri"
+        }
+    to 
+   ```
+       {
+              name: "esri4",
+              location: "//servername/arcgis_js_api/4.34/esri"
+       }
+   ```
 * Update `...\webapps\geoportal\app\preview\PreviewUtil.js`
 
-  * Replace url for geometry service and generate preview features
+  * Configure url for geometry service and generate preview features in Tomcat 11.0\webapps\geoportal\WEB-INF\classes\config\config.properties
 
-    from:
-
-    ```javascript
-    var _gs = new GeometryService("https://utility.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer");
-    ...
-    url: "http://www.arcgis.com/sharing/rest/content/features/generate",
     ```
-
-    to something like:
-
-    ```javascript
-    var _gs = new GeometryService("https://servername/arcgis/rest/services/Geometry/GeometryServer");
-    ...
-    url: "https://servername/portal/sharing/rest/content/features/generate",
+     appui.preview.geometryServiceUrl=
     ```
 
 #### Configure the metadata editor for disconnected use
