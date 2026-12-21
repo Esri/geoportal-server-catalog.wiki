@@ -59,16 +59,8 @@ Geoportal uses Spring Framework and some other resources, you will need to downl
 
   * <https://www.springframework.org/schema/context/spring-context.xsd>
   * <https://www.springframework.org/schema/beans/spring-beans.xsd>
-  * <https://www.springframework.org/schema/beans/spring-beans-4.3.xsd>
   * <https://www.springframework.org/schema/security/spring-security.xsd>
-  * <https://www.springframework.org/schema/security/spring-security-oauth2-2.0.xsd>
-  * <https://www.springframework.org/schema/tool/spring-tool-4.3.xsd>
   * <https://www.springframework.org/schema/mvc/spring-mvc.xsd>
-  * <https://www.springframework.org/schema/tx/spring-tx.xsd>
-  * <https://www.springframework.org/schema/aop/spring-aop.xsd>
-  * <https://www.w3.org/2001/xml.xsd>
-  * <https://cdnjs.cloudflare.com/ajax/libs/c3/0.4.10/c3.min.js>
-
 * Configure a local web server to host the downloaded files
 
   * Make sure to configure CORS using `Access-Control-Allow-Origin` if you are hosting the files on another web server than the one running Geoportal, see description above.
@@ -81,7 +73,7 @@ Geoportal uses Spring Framework and some other resources, you will need to downl
   As an example it could look like this:
 
   ```xml
-  <beans:beans xmlns:beans="http://www.springframework.org/schema/beans" xmlns:security="http://www.springframework.org/schema/security" xmlns:oauth="http://www.springframework.org/schema/security/oauth2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.springframework.org/schema/beans https://servername/spring/beans/spring-beans.xsd http://www.springframework.org/schema/security https://servername/spring/security/spring-security.xsd http://www.springframework.org/schema/security/oauth2 https://servername/spring/security/spring-security-oauth2-2.0.xsd">
+  <beans:beans xmlns:beans="http://www.springframework.org/schema/beans" xmlns:security="http://www.springframework.org/schema/security"  xsi:schemaLocation="http://www.springframework.org/schema/beans https://servername/spring/beans/spring-beans.xsd http://www.springframework.org/schema/security https://servername/spring/security/spring-security.xsd >
   ```
 
 #### Configure Elasticsearch (Skip below section if OpenSearch is used, applicable only for ElasticSearch)
