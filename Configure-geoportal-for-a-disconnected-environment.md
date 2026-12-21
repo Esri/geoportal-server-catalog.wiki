@@ -181,9 +181,9 @@ appui.searchMap.autoResize=true
               location: "//servername/arcgis_js_api/4.34/esri"
        }
    ```
-* Update `...\webapps\geoportal\app\preview\PreviewUtil.js`
+* Update `config.properties` for geometry service location
 
-  * Configure url for geometry service and generate preview features in Tomcat 11.0\webapps\geoportal\WEB-INF\classes\config\config.properties
+  * Configure url for geometry service in Tomcat 11.0\webapps\geoportal\WEB-INF\classes\config\config.properties
 
     ```
      appui.preview.geometryServiceUrl=
