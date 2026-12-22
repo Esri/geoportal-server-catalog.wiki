@@ -33,7 +33,7 @@ Note: The example configuration is installed on a Windows machine with IIS liste
 
 * Make sure to configure CORS using `Access-Control-Allow-Origin` if you are running JSAPI on another web server than the one running Geoportal.
 
-  If you are hosting the files using IIS you can create the file `web.config` in the root of the hosted directory with the following content.
+  If you are hosting the files using IIS you can create the file `web.config` in the root of the hosted directory (severroot/arcgis_js_api/web.config) with the following content.
 
   ```xml
   <?xml version="1.0" encoding="UTF-8"?>
