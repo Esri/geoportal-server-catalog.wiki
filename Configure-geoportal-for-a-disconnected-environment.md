@@ -159,12 +159,12 @@ appui.searchMap.autoResize=true
     ```html
     ...
     <link rel="stylesheet" href="//servername/arcgis_js_api/library/4.34/esri/css/main.css">
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/themes/calcite/dijit/calcite.css">
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/themes/calcite/esri/esri.css">
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/dijit/metadata/css/gxe.css"/>
-    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/esri/dijit/metadata/css/gxe-calcite.css"/>
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/themes/calcite/dijit/calcite.css">
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/themes/calcite/esri/esri.css">
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe.css"/>
+    <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe-calcite.css"/>
     ...
-      <script src="//servername/arcgis_js_api/library/3.36/3.36/"></script>
+      <script src="//servername/arcgis_js_api/library/3.37/init.js"></script>
     ...
     ```
 * Update `...\webapps\geoportal\lib\init.js`
@@ -173,12 +173,29 @@ appui.searchMap.autoResize=true
               name: "esri4",
               location: "https://js.arcgis.com/4.34/esri"
         }
+    ```
     to 
-   ```
+    ```   
        {
               name: "esri4",
               location: "//servername/arcgis_js_api/4.34/esri"
        }
+   ```
+Update
+   ```
+  window.dojoConfig = {
+    locale: "en",
+    async: true,
+    parseOnLoad: true,
+   ```
+   to 
+
+   ```
+ window.dojoConfig = {
+    locale: "en",
+    baseUrl: "//servername/arcgis_js_api/library/3.37/dojo",
+    async: true,
+    parseOnLoad: true,
    ```
 * Update `config.properties` for geometry service location
 
