@@ -213,9 +213,8 @@ Update
 
 * Edit `...\webapps\geoportal\standalone-metadata-editor.html`
 
-* Update the URL:s related to JSAPI version from:
-
-  ```html
+* Update 
+  ```
   <link rel="stylesheet" href="//esri.github.io/calcite-bootstrap/assets/css/calcite-bootstrap.css">
   <link rel="stylesheet" href="//js.arcgis.com/3.19/esri/themes/calcite/dijit/calcite.css">
   <link rel="stylesheet" href="//js.arcgis.com/3.19/esri/themes/calcite/esri/esri.css">
@@ -224,21 +223,19 @@ Update
   <script src="//js.arcgis.com/3.19"></script>
   ```
 
-  to:
-
-  ```html
-<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/dijit/calcite.css">
-<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/esri/esri.css">
-<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe.css"/>
-<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe-calcite.css"/>
-<script>
+  to
+ ```
+ <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/dijit/calcite.css">
+ <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/esri/esri.css">
+ <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe.css"/>
+ <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe-calcite.css"/>
+ <script>
   window.dojoConfig = {
     locale: "en",
     async: true,
     baseUrl: "http://localhost/arcgis_js_api/library/3.37/dojo"
   };
-</script>
-<script src="http://localhost/arcgis_js_api/library/3.37/init.js"></script>
-
-  ```
+ </script>
+ <script src="http://localhost/arcgis_js_api/library/3.37/init.js"></script>
+ ```
 
