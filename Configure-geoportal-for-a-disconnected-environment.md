@@ -225,17 +225,17 @@ Update
 
   to
  ```
- <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/dijit/calcite.css">
- <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/esri/esri.css">
- <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe.css"/>
- <link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe-calcite.css"/>
+ <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/themes/calcite/dijit/calcite.css">
+ <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/themes/calcite/esri/esri.css">
+ <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe.css"/>
+ <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe-calcite.css"/>
  <script>
   window.dojoConfig = {
     locale: "en",
     async: true,
-    baseUrl: "http://localhost/arcgis_js_api/library/3.37/dojo"
+    baseUrl: "//servername/arcgis_js_api/library/3.37/dojo"
   };
  </script>
- <script src="http://localhost/arcgis_js_api/library/3.37/init.js"></script>
+ <script src="//servername/arcgis_js_api/library/3.37/init.js"></script>
  ```
 
