@@ -212,8 +212,7 @@ Update
 #### Configure the standalone metadata editor for disconnected use
 
 * Edit `...\webapps\geoportal\standalone-metadata-editor.html`
-* Replace `//esri.github.io/calcite-bootstrap/assets/css/` with
-  `./lib/calcite-bootstrap/css/`
+
 * Update the URL:s related to JSAPI version from:
 
   ```html
@@ -228,11 +227,18 @@ Update
   to:
 
   ```html
-  <link rel="stylesheet" href="./lib/calcite-bootstrap/css/calcite-bootstrap.css">
-  <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/themes/calcite/dijit/calcite.css">
-  <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/themes/calcite/esri/esri.css">
-  <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/dijit/metadata/css/gxe.css"/>
-  <link rel="stylesheet" href="//servername/arcgis_js_api/library/3.36/3.36/esri/dijit/metadata/css/gxe-calcite.css"/>
-  <script src="//servername/arcgis_js_api/library/3.36/3.36"></script>
+<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/dijit/calcite.css">
+<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/themes/calcite/esri/esri.css">
+<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe.css"/>
+<link rel="stylesheet" href="http://localhost/arcgis_js_api/library/3.37/esri/dijit/metadata/css/gxe-calcite.css"/>
+<script>
+  window.dojoConfig = {
+    locale: "en",
+    async: true,
+    baseUrl: "http://localhost/arcgis_js_api/library/3.37/dojo"
+  };
+</script>
+<script src="http://localhost/arcgis_js_api/library/3.37/init.js"></script>
+
   ```
 
