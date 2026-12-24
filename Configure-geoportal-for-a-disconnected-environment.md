@@ -209,7 +209,7 @@ Update
      appui.preview.geometryServiceUrl=
     ```
 
-#### Configure the metadata editor for disconnected use
+#### Configure the standalone metadata editor for disconnected use
 
 * Edit `...\webapps\geoportal\standalone-metadata-editor.html`
 * Replace `//esri.github.io/calcite-bootstrap/assets/css/` with
